@@ -110,27 +110,27 @@
       {
         "file": "scriptImage1.png",
         "selector": "DINO move for msecs",
-        "script": "GP Script\ndepends 'Dino'\n\nscript 24 18 {\n'DINO move for msecs' 'cocube;forward' 20 400\n}\n\n"
+        "script": "GP Script\ndepends 'Dino'\n\nscript 24 18 {\n'DINO move for msecs' 'cocube;forward' 40 1300\n}\n\n"
       },
       {
         "file": "scriptImage2.png",
         "selector": "DINO rotate for msecs",
-        "script": "GP Script\ndepends 'Dino'\n\nscript 24 98 {\n'DINO rotate for msecs' 'cocube;left' 20 300\n}\n\n"
+        "script": "GP Script\ndepends 'Dino'\n\nscript 24 98 {\n'DINO rotate for msecs' 'cocube;left' 30 700\n}\n\n"
       },
       {
         "file": "scriptImage3.png",
         "selector": "DINO set wheels",
-        "script": "GP Script\ndepends 'Dino'\n\nscript 24 160 {\n'DINO set wheels' 20 20\nwaitMillis 400\n'DINO wheels stop'\n}\n\n"
+        "script": "GP Script\ndepends 'Dino'\n\nscript 24 160 {\n'DINO set wheels' 40 40\nwaitMillis 1000\n'DINO wheels stop'\n}\n\n"
       },
       {
         "file": "scriptImage4.png",
         "selector": "DINO set wheels",
-        "script": "GP Script\ndepends 'Dino'\n\nscript 24 305 {\n'DINO set wheels' 20 20\nwaitMillis 400\n'DINO wheels brake'\n}\n\n"
+        "script": "GP Script\ndepends 'Dino'\n\nscript 24 305 {\n'DINO set wheels' 40 40\nwaitMillis 1000\n'DINO wheels brake'\n}\n\n"
       },
       {
         "file": "scriptImage5.png",
         "selector": "DINO set wheels",
-        "script": "GP Script\ndepends 'Dino'\n\nscript 24 450 {\n'DINO set wheels' 20 40\nwaitMillis 600\n'DINO wheels brake'\n}\n\n"
+        "script": "GP Script\ndepends 'Dino'\n\nscript 24 450 {\n'DINO set wheels' 20 40\nwaitMillis 1000\n'DINO wheels brake'\n}\n\n"
       }
     ]
   },
@@ -410,7 +410,7 @@
       {
         "file": "scriptImage1.png",
         "selector": "repeat",
-        "script": "GP Script\ndepends 'Dino'\n\nscript 60 30 {\nrepeat 4 {\n  'DINO move for msecs' 'cocube;forward' 20 400\n  waitMillis 500\n  'DINO rotate for msecs' 'cocube;left' 20 300\n  waitMillis 500\n}\n}\n\n"
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 30 {\nrepeat 4 {\n  'DINO move for msecs' 'cocube;forward' 40 1300\n  'DINO rotate for msecs' 'cocube;left' 30 700\n}\n}\n\n"
       }
     ]
   },

@@ -27,8 +27,8 @@ for (const [stack, x, ms] of [
 const [, , coast, brake, curve] = examples.motion.motion;
 assert.equal(coast.replace('wheels stop', 'wheels brake'), brake);
 for (const stack of [coast, brake, curve])
-  assert.match(stack, /^'DINO set wheels' \d+ \d+\nwaitMillis (400|600)\n'DINO wheels (stop|brake)'$/);
-assert.match(examples.motion['motion-square'][0], /^repeat 4 \{[\s\S]+waitMillis 500\n\}$/);
+  assert.match(stack, /^'DINO set wheels' \d+ \d+\nwaitMillis 1000\n'DINO wheels (stop|brake)'$/);
+assert.match(examples.motion['motion-square'][0], /^repeat 4 \{\n\s+'DINO move for msecs'[\s\S]+'DINO rotate for msecs'[^\n]+\n\}$/);
 
 const [sequential, lights, notes, starter] = examples.broadcast.broadcast;
 const body = (stack) => stack.slice(stack.indexOf('\n') + 1);

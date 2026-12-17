@@ -6,8 +6,8 @@ const push = (key) => `whenButtonPressed '${key}'`;
 const pulse = (x, ms) => [on(x), `waitMillis ${ms}`, off(x)].join('\n');
 const loop = (head, body) => head + ' {\n  ' + body.replaceAll('\n', '\n  ') + '\n}';
 const sweep = loop('for i 5', pulse('i', 300));
-const go = "'DINO move for msecs' 'cocube;forward' 20 400";
-const turn = "'DINO rotate for msecs' 'cocube;left' 20 300";
+const go = "'DINO move for msecs' 'cocube;forward' 40 1300";
+const turn = "'DINO rotate for msecs' 'cocube;left' 30 700";
 const wheels = (l, r, t, how) => `'DINO set wheels' ${l} ${r}\nwaitMillis ${t}\n'DINO wheels ${how}'`;
 const volume = "'[io:dinoVolume]' 5";
 const song = ['c', 'e', 'g'].map((n) => `'play tone' 'nt;${n}' 0 500`).join('\n');
@@ -28,8 +28,8 @@ module.exports = {
     ],
   },
   motion: {
-    motion: [go, turn, wheels(20, 20, 400, 'stop'), wheels(20, 20, 400, 'brake'), wheels(20, 40, 600, 'brake')],
-    'motion-square': [loop('repeat 4', [go, 'waitMillis 500', turn, 'waitMillis 500'].join('\n'))],
+    motion: [go, turn, wheels(40, 40, 1000, 'stop'), wheels(40, 40, 1000, 'brake'), wheels(20, 40, 1000, 'brake')],
+    'motion-square': [loop('repeat 4', [go, turn].join('\n'))],
   },
   broadcast: {
     broadcast: [

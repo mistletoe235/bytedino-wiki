@@ -6,28 +6,28 @@ version 1 0
 description ''
 
 script 24 18 {
-'DINO move for msecs' 'cocube;forward' 20 400
+'DINO move for msecs' 'cocube;forward' 40 1300
 }
 
 script 24 98 {
-'DINO rotate for msecs' 'cocube;left' 20 300
+'DINO rotate for msecs' 'cocube;left' 30 700
 }
 
 script 24 160 {
-'DINO set wheels' 20 20
-waitMillis 400
+'DINO set wheels' 40 40
+waitMillis 1000
 'DINO wheels stop'
 }
 
 script 24 305 {
-'DINO set wheels' 20 20
-waitMillis 400
+'DINO set wheels' 40 40
+waitMillis 1000
 'DINO wheels brake'
 }
 
 script 24 450 {
 'DINO set wheels' 20 40
-waitMillis 600
+waitMillis 1000
 'DINO wheels brake'
 }
 

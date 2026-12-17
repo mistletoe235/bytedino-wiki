@@ -7,10 +7,8 @@ description ''
 
 script 60 30 {
 repeat 4 {
-  'DINO move for msecs' 'cocube;forward' 20 400
-  waitMillis 500
-  'DINO rotate for msecs' 'cocube;left' 20 300
-  waitMillis 500
+  'DINO move for msecs' 'cocube;forward' 40 1300
+  'DINO rotate for msecs' 'cocube;left' 30 700
 }
 }
 
