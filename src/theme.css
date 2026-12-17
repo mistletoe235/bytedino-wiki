@@ -943,7 +943,7 @@ article .prereq,
 .apps figcaption { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--ink); }
 .photo, .demo-video { margin: 1.2em 0 1.5em; }
 .photo img { display: block; width: 100%; max-width: 680px; height: auto; border-radius: 14px; border: 1px solid var(--line); background: #f5faf8; }
-.photo img[src$="bytedino.png"] { max-width: 320px; padding: 18px; }
+.photo img[src$="bytedino.webp"] { max-width: 320px; padding: 18px; }
 .demo-video video { display: block; width: 100%; max-width: 680px; height: auto; border-radius: 14px; border: 1px solid var(--line); background: #0d161b; }
 .photo figcaption, .demo-video figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
 .tutorial .scriptImg { max-width: 100%; height: auto; display: block; }

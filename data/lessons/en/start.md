@@ -2,7 +2,7 @@
 
 Place ByteDino in the middle of your desk and take a quick look around it: find the screen, **buttons A and B**, the power button/switch, the front expansion port, and the USB port.
 
-{{photo:bytedino.png|ByteDino hardware overview: pixel screen and expansion port on the front, yellow dinosaur spikes on top}}
+{{photo:bytedino.webp|ByteDino hardware overview: pixel screen and expansion port on the front, yellow dinosaur spikes on top}}
 
 Press and hold the power switch on the bottom to turn ByteDino on, and **three letters** will flash briefly on the screen. Keep those three letters in mind—in the next lesson you will use them to spot your robot when connecting over Bluetooth. Missed them? Just press the bottom switch once more, and they will show up again.
 
@@ -19,7 +19,7 @@ Once the editor is open, you will see three main areas:
 - **Middle:** the blocks available inside the category you picked.
 - **Right:** the blank workspace where you drag and snap blocks together to build a program.
 
-{{photo:editor-areas-en.png|MicroBlocks workspace layout: categories on the left, blocks in the middle, and workspace on the right}}
+{{photo:editor-areas-en.webp|MicroBlocks workspace layout: categories on the left, blocks in the middle, and workspace on the right}}
 
 Each block stands for a small action, like blinking once. Snap several blocks together from top to bottom, and the robot will run them one after another in that exact order.
 

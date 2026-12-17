@@ -164,7 +164,7 @@ for (const [l, u] of Object.entries(ui)) {
       root,
     }) => `<section class="hero"><div><small>MICROBLOCKS　 /　 ${keys.length} ${u.count}</small>
  <h1>${g.lead}</h1><p>${g.sub}</p><a class="btn" href="${link(0)}">${g.first} ${arrow}</a><a class="connect" href="${link(1)}">${u.more} ↗</a></div>
- <img src="${root}hero-dino.png" alt="ByteDino"></section>
+ <img src="${root}hero-dino.webp" alt="ByteDino"></section>
  <div class="intro"><h2>${g.catalog}</h2><div class="filters">${[u.all, ...u.groups].map((s, j) => `<button data-filter="${j - 1}" aria-pressed="${!j}">${s}</button>`).join('')}</div></div>
  <section class="cards">${activeRows
    .map(
@@ -222,7 +222,7 @@ for (const [l, u] of Object.entries(ui)) {
         .replace(
           '<p>{{maze}}</p>',
           () =>
-            `<figure class="maze"><img src="${root}materials/comap.png" width="1280" height="886" alt="ByteDino · ${u.parts[0]}" draggable="false"></figure>`,
+            `<figure class="maze"><img src="${root}materials/comap.webp" width="1280" height="886" alt="ByteDino · ${u.parts[0]}" draggable="false"></figure>`,
         )
         .replace(
           '<p>{{modules}}</p>',
@@ -259,7 +259,9 @@ for (const [l, u] of Object.entries(ui)) {
           /<p>\{\{video:([a-z0-9._-]+)\|([^<]+)\}\}<\/p>/g,
           (_, file, cap) => {
             assert(fs.existsSync('src/media/' + file), 'Missing video: ' + file);
-            return `<figure class="demo-video"><video src="${root}media/${file}" controls playsinline preload="metadata"></video><figcaption>${cap}</figcaption></figure>`;
+            const poster = file.replace(/\.mp4$/, '.webp');
+            assert(fs.existsSync('src/media/' + poster), 'Missing video poster: ' + poster);
+            return `<figure class="demo-video"><video src="${root}media/${file}" poster="${root}media/${poster}" controls playsinline preload="none"></video><figcaption>${cap}</figcaption></figure>`;
           },
         )
         .replace(

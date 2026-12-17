@@ -100,8 +100,8 @@ for (const locale of ['cn', 'en', 'es']) {
   const page = (key) => fs.readFileSync('dist/' + locale + '/activities/' + key + '/index.html', 'utf8');
   for (const key of ['start', ...Object.keys(examples)].filter(isPublished)) assert(!page(key).includes('{{'), key);
   if (isPublished('tracker')) assert(page('tracker').includes('print/A4_track.pdf'));
-  assert(page('map').includes('materials/comap.png'));
-  assert(page('gripper').includes('materials/comap.png'));
+  assert(page('map').includes('materials/comap.webp'));
+  assert(page('gripper').includes('materials/comap.webp'));
   if (isPublished('voice')) assert(page('voice').includes('class="commands"'));
   assert(page('music').includes('262</td>'));
   for (const c of codes) assert(page('morse').includes('<td>' + c + '</td>'));

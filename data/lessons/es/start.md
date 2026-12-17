@@ -2,7 +2,7 @@
 
 Coloca tu ByteDino en el centro de la mesa y échale un vistazo por todos lados: localiza la pantalla, los **botones A y B**, el encendido, el conector de expansión frontal y el puerto USB.
 
-{{photo:bytedino.png|Vista general de ByteDino: pantalla de píxeles y puerto de expansión al frente, cresta amarilla arriba}}
+{{photo:bytedino.webp|Vista general de ByteDino: pantalla de píxeles y puerto de expansión al frente, cresta amarilla arriba}}
 
 Mantén pulsado el interruptor de la base para encender el robot y verás **tres letras** aparecer durante unos segundos en la pantalla. Recuérdalas bien: en la próxima lección las usarás para reconocer tu robot al conectarlo por Bluetooth. Si no te dio tiempo a leerlas, vuelve a pulsar el interruptor de la base una vez para verlas de nuevo.
 
@@ -19,7 +19,7 @@ Al abrir el editor verás tres zonas principales:
 - **Centro:** los bloques disponibles dentro de la categoría elegida.
 - **Derecha:** el área de trabajo en blanco, donde arrastras y encajas los bloques para montar tu programa.
 
-{{photo:editor-areas-es.png|Zonas del editor MicroBlocks: categorías a la izquierda, bloques en el centro y área de trabajo a la derecha}}
+{{photo:editor-areas-es.webp|Zonas del editor MicroBlocks: categorías a la izquierda, bloques en el centro y área de trabajo a la derecha}}
 
 Cada bloque representa una acción pequeña, como parpadear una vez. Si encajas varios bloques de arriba abajo, el robot los irá ejecutando en ese mismo orden.
 
