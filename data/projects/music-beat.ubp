@@ -16,13 +16,14 @@ repeat 2 {
 }
 
 script 60 393 {
-'play tone' 'nt;c' 0 200
-'play tone' 'nt;c' 0 200
-'play tone' 'nt;g' 0 200
-'play tone' 'nt;g' 0 200
-'play tone' 'nt;a' 0 200
-'play tone' 'nt;a' 0 200
-'play tone' 'nt;g' 0 400
+local 'beat' 400
+'play tone' 'nt;c' 0 beat
+'play tone' 'nt;c' 0 beat
+'play tone' 'nt;g' 0 beat
+'play tone' 'nt;g' 0 beat
+'play tone' 'nt;a' 0 beat
+'play tone' 'nt;a' 0 beat
+'play tone' 'nt;g' 0 (beat * 2)
 }
 
 

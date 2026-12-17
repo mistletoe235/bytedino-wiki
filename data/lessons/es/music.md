@@ -48,7 +48,7 @@ Ahora cambia el `300` de arriba por `150` y verás que toda la melodía va al do
 
 ## Reto: Toca *Estrellita* entera
 
-La pila de abajo ya trae montada la primera frase de *Estrellita*: `do do sol sol la la sol` (`c c g g a a g`, con el último `g` de dos pulsos, puesto aquí en `400` milisegundos). Si quieres poder cambiar la velocidad de toda la canción con un solo número, **conviene cambiar desde el principio las duraciones por `beat` y `beat × 2`** para no tener que editarlas una por una después.
+La pila de abajo ya usa la variable local `beat` (puesta en unos cómodos `400` ms) para tocar la primera frase de *Estrellita*: `do do sol sol la la sol` (`c c g g a a g`), con un pulso `beat` en las seis primeras notas y `beat × 2` (`800` ms) en el último `g`. Si luego quieres acelerar o frenar toda la canción, solo tienes que cambiar ese número de arriba.
 
 ![Primera frase de Estrellita](block:music-beat/2)
 

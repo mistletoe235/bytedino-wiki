@@ -91,7 +91,8 @@ ${mood('happy')}`,
 repeat 2 {
   ${['c', 'd', 'e', 'c'].map((n) => note(n, 'beat')).join('\n  ')}
 }`,
-      `${['c', 'c', 'g', 'g', 'a', 'a', 'g'].map((n, i) => note(n, i === 6 ? 400 : 200)).join('\n')}`,
+      `local 'beat' 400
+${['c', 'c', 'g', 'g', 'a', 'a', 'g'].map((n, i) => note(n, i === 6 ? '(beat * 2)' : 'beat')).join('\n')}`,
     ],
   },
   map: {

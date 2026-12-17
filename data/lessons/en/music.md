@@ -48,7 +48,7 @@ Now change `300` to `150` at the top, and the entire melody instantly plays twic
 
 ## Challenge: play all of *Twinkle, Twinkle, Little Star*
 
-The stack below gives you the first line of *Twinkle, Twinkle, Little Star*: `C C G G A A G` (with the last `G` held for two beats, set to `400` milliseconds here). If you want to change the tempo in one click later, **swap the durations to `beat` and `beat × 2` right from the start** so you don't have to edit them one by one!
+The stack below already uses the local variable `beat` (set to a relaxed, singable `400` ms) to play the first line of *Twinkle, Twinkle, Little Star*: `C C G G A A G`—one `beat` for each of the first six notes, and `beat × 2` (`800` ms) for the final held `G`. Want the whole song faster or slower later? Just change that one number at the top!
 
 ![First line of Twinkle, Twinkle, Little Star](block:music-beat/2)
 

@@ -509,8 +509,8 @@
       },
       {
         "file": "scriptImage2.png",
-        "selector": "play tone",
-        "script": "GP Script\ndepends 'Tone'\n\nscript 60 393 {\n'play tone' 'nt;c' 0 200\n'play tone' 'nt;c' 0 200\n'play tone' 'nt;g' 0 200\n'play tone' 'nt;g' 0 200\n'play tone' 'nt;a' 0 200\n'play tone' 'nt;a' 0 200\n'play tone' 'nt;g' 0 400\n}\n\n"
+        "selector": "local",
+        "script": "GP Script\ndepends 'Tone'\n\nscript 60 393 {\nlocal 'beat' 400\n'play tone' 'nt;c' 0 beat\n'play tone' 'nt;c' 0 beat\n'play tone' 'nt;g' 0 beat\n'play tone' 'nt;g' 0 beat\n'play tone' 'nt;a' 0 beat\n'play tone' 'nt;a' 0 beat\n'play tone' 'nt;g' 0 (beat * 2)\n}\n\n"
       }
     ]
   },
