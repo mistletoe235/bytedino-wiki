@@ -1,0 +1,25 @@
+{
+  "name": "bytedino-microblocks-wiki",
+  "private": true,
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "start": "node tools/serve.js",
+    "render": "node tools/render.js",
+    "test": "node tests/build-utils.test.js && node tests/site.js && node tests/samples.js",
+    "browser": "node tests/browser.js",
+    "projects": "node tests/projects.js",
+    "screens": "node tests/projects.js --screens",
+    "check": "npm run build && npm test && npm run browser && npm run projects && npm run drag",
+    "drag": "node tests/drag.js"
+  },
+  "devDependencies": {
+    "playwright": "1.64.1"
+  },
+  "dependencies": {
+    "marked": "15.0.12"
+  }
+}

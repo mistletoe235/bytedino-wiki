@@ -1,0 +1,667 @@
+{
+  "welcome": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "DINO face mood",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 30 {\n'DINO face mood' 'happy'\n}\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "DINO face mood",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 129 {\n'DINO face mood' 'happy'\nwaitMillis 1000\n'DINO face mood' 'sleepy'\n}\n\n"
+      },
+      {
+        "file": "scriptImage3.png",
+        "selector": "repeat",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 316 {\nrepeat 3 {\n  'DINO face mood' 'happy'\n  waitMillis 500\n  'DINO face mood' 'sleepy'\n  waitMillis 500\n}\n}\n\n"
+      }
+    ]
+  },
+  "connect": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "DINO battery percentage",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 30 ('DINO battery percentage')\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "[display:mbDisplay]",
+        "script": "GP Script\ndepends 'LED Display'\n\nscript 60 129 {\n'[display:mbDisplay]' 15237440\n}\n\n"
+      }
+    ]
+  },
+  "eyes": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 30 {\nwhenButtonPressed 'A'\n'DINO face mood' 'happy'\n}\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 173 {\nwhenButtonPressed 'B'\n'DINO face mood' 'sleepy'\n}\n\n"
+      },
+      {
+        "file": "scriptImage3.png",
+        "selector": "[tft:dinoFaceColor]",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 316 {\n'[tft:dinoFaceColor]' (colorSwatch 0 180 160 255)\n}\n\n"
+      },
+      {
+        "file": "scriptImage4.png",
+        "selector": "[tft:dinoFaceBlink]",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 415 {\n'[tft:dinoFaceBlink]'\n}\n\n"
+      }
+    ]
+  },
+  "pixels": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'LED Display'\n\nscript 24 24 {\nwhenButtonPressed 'A'\n'[display:mbDisplayOff]'\nfor i 5 {\n  '[display:mbPlot]' i 3\n  waitMillis 300\n  '[display:mbUnplot]' i 3\n}\n}\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'LED Display'\n\nscript 310 40 {\nwhenButtonPressed 'B'\n'[display:mbDisplayOff]'\nfor i 5 {\n  '[display:mbPlot]' (6 - i) 3\n  waitMillis 150\n  '[display:mbUnplot]' (6 - i) 3\n}\n}\n\n"
+      }
+    ]
+  },
+  "music": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "[io:dinoVolume]",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 30 {\n'[io:dinoVolume]' 5\n}\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "play frequency",
+        "script": "GP Script\ndepends 'Tone'\n\nscript 60 129 {\n'play frequency' 261 500\n}\n\n"
+      },
+      {
+        "file": "scriptImage3.png",
+        "selector": "stopTone",
+        "script": "GP Script\ndepends 'Tone'\n\nscript 60 228 {\nstopTone\n}\n\n"
+      },
+      {
+        "file": "scriptImage4.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Tone'\n\nscript 60 327 {\nwhenButtonPressed 'A'\n'play tone' 'nt;c' 0 200\n'play tone' 'nt;e' 0 200\n'play tone' 'nt;g' 0 400\n}\n\n"
+      },
+      {
+        "file": "scriptImage5.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Tone'\n\nscript 60 558 {\nwhenButtonPressed 'B'\nfor i 8 {\n  playMIDIKey (59 + i) 150\n}\n}\n\n"
+      }
+    ]
+  },
+  "motion": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "DINO move for msecs",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 24 18 {\n'DINO move for msecs' 'cocube;forward' 20 400\n}\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "DINO rotate for msecs",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 24 98 {\n'DINO rotate for msecs' 'cocube;left' 20 300\n}\n\n"
+      },
+      {
+        "file": "scriptImage3.png",
+        "selector": "DINO set wheels",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 24 160 {\n'DINO set wheels' 20 20\nwaitMillis 400\n'DINO wheels stop'\n}\n\n"
+      },
+      {
+        "file": "scriptImage4.png",
+        "selector": "DINO set wheels",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 24 305 {\n'DINO set wheels' 20 20\nwaitMillis 400\n'DINO wheels brake'\n}\n\n"
+      },
+      {
+        "file": "scriptImage5.png",
+        "selector": "DINO set wheels",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 24 450 {\n'DINO set wheels' 20 40\nwaitMillis 600\n'DINO wheels brake'\n}\n\n"
+      }
+    ]
+  },
+  "map": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "DINO on the mat",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 30 ('DINO on the mat')\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "DINO position_X",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 129 ('DINO position_X')\n\n"
+      },
+      {
+        "file": "scriptImage3.png",
+        "selector": "DINO position_Y",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 228 ('DINO position_Y')\n\n"
+      },
+      {
+        "file": "scriptImage4.png",
+        "selector": "DINO direction",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 327 ('DINO direction')\n\n"
+      },
+      {
+        "file": "scriptImage5.png",
+        "selector": "sayIt",
+        "script": "GP Script\n\nscript 60 426 {\nsayIt 123\n}\n\n"
+      },
+      {
+        "file": "scriptImage6.png",
+        "selector": "forever",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 525 {\nforever {\n  sayIt ('DINO position_X') ('DINO position_Y') ('DINO direction')\n  waitMillis 150\n}\n}\n\n"
+      },
+      {
+        "file": "scriptImage7.png",
+        "selector": "forever",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 756 {\nforever {\n  graphIt ('DINO position_X') ('DINO position_Y') ('DINO direction')\n  waitMillis 100\n}\n}\n\n"
+      }
+    ]
+  },
+  "music-map": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "DINO card ID",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 30 ('DINO card ID')\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Dino' 'Tone'\n\nscript 60 129 {\nwhenButtonPressed 'A'\nlocal 'key' ('DINO card ID')\nif (and (key >= 60) (key <= 84)) {\n  playMIDIKey key 300\n}\n}\n\n"
+      }
+    ]
+  },
+  "broadcast": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Dino' 'LED Display' 'Tone'\n\nscript 16 12 {\nwhenButtonPressed 'B'\n'[io:dinoVolume]' 5\n'[display:mbDisplayOff]'\nfor i 5 {\n  '[display:mbPlot]' i 3\n  waitMillis 300\n  '[display:mbUnplot]' i 3\n}\n'play tone' 'nt;c' 0 500\n'play tone' 'nt;e' 0 500\n'play tone' 'nt;g' 0 500\n}\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "whenBroadcastReceived",
+        "script": "GP Script\ndepends 'LED Display'\n\nscript 440 22 {\nwhenBroadcastReceived 'go!'\n'[display:mbDisplayOff]'\nfor i 5 {\n  '[display:mbPlot]' i 3\n  waitMillis 300\n  '[display:mbUnplot]' i 3\n}\n}\n\n"
+      },
+      {
+        "file": "scriptImage3.png",
+        "selector": "whenBroadcastReceived",
+        "script": "GP Script\ndepends 'Tone'\n\nscript 16 356 {\nwhenBroadcastReceived 'go!'\n'play tone' 'nt;c' 0 500\n'play tone' 'nt;e' 0 500\n'play tone' 'nt;g' 0 500\n}\n\n"
+      },
+      {
+        "file": "scriptImage4.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 16 500 {\nwhenButtonPressed 'A'\n'[io:dinoVolume]' 5\nsendBroadcast 'go!'\n}\n\n"
+      }
+    ]
+  },
+  "gripper": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "Dino gripper open",
+        "script": "GP Script\ndepends 'Dino Modules'\n\nscript 60 30 {\n'Dino gripper open'\n}\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "Dino gripper close",
+        "script": "GP Script\ndepends 'Dino Modules'\n\nscript 60 129 {\n'Dino gripper close'\n}\n\n"
+      },
+      {
+        "file": "scriptImage3.png",
+        "selector": "Dino gripper degrees",
+        "script": "GP Script\ndepends 'Dino Modules'\n\nscript 60 228 {\n'Dino gripper degrees' 35\n}\n\n"
+      },
+      {
+        "file": "scriptImage4.png",
+        "selector": "Dino gripper stop",
+        "script": "GP Script\ndepends 'Dino Modules'\n\nscript 60 327 {\n'Dino gripper stop'\n}\n\n"
+      }
+    ]
+  },
+  "lights": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "Dino strip configure",
+        "script": "GP Script\ndepends 'Dino Modules'\n\nscript 60 30 {\n'Dino strip configure' 48 'SCL'\n}\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Dino Modules'\n\nscript 60 129 {\nwhenButtonPressed 'A'\n'Dino strip color' (colorSwatch 0 32 12 255)\n}\n\n"
+      },
+      {
+        "file": "scriptImage3.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Dino Modules'\n\nscript 60 272 {\nwhenButtonPressed 'B'\n'Dino strip clear'\n}\n\n"
+      }
+    ]
+  },
+  "distance": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "Dino ToF connected",
+        "script": "GP Script\ndepends 'Dino Modules'\n\nscript 60 30 ('Dino ToF connected')\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "Dino ToF distance",
+        "script": "GP Script\ndepends 'Dino Modules'\n\nscript 60 129 ('Dino ToF distance')\n\n"
+      },
+      {
+        "file": "scriptImage3.png",
+        "selector": "forever",
+        "script": "GP Script\ndepends 'Dino Modules'\n\nscript 60 228 {\nforever {\n  local 'mm' ('Dino ToF distance')\n  sayIt mm\n  if (mm >= 0) {\n    graphIt mm\n  }\n  waitMillis 100\n}\n}\n\n"
+      },
+      {
+        "file": "scriptImage4.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Dino Modules' 'LED Display'\n\nscript 60 635 {\nwhenButtonPressed 'A'\nlocal 'mm' ('Dino ToF distance')\nif (mm >= 0) {\n  if (mm < 120) {\n    '[display:mbPlot]' 3 3\n  } else {\n    '[display:mbDisplayOff]'\n  }\n} else {\n  sayIt mm\n}\n}\n\n"
+      }
+    ]
+  },
+  "light": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "Dino light level",
+        "script": "GP Script\ndepends 'Dino Modules'\n\nscript 60 30 ('Dino light level')\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "repeat",
+        "script": "GP Script\ndepends 'Dino Modules'\n\nscript 60 129 {\nrepeat 20 {\n  local 'raw' ('Dino light level')\n  if (raw >= 0) {\n    graphIt raw\n  }\n  waitMillis 100\n}\n}\n\n"
+      },
+      {
+        "file": "scriptImage3.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Dino Modules' 'LED Display'\n\nscript 60 492 {\nwhenButtonPressed 'A'\nlocal 'raw' ('Dino light level')\nif (raw < 0) {\n  sayIt raw\n} else {\n  if (raw < 200) {\n    '[display:mbPlot]' 3 3\n  } else {\n    '[display:mbDisplayOff]'\n  }\n}\n}\n\n"
+      }
+    ]
+  },
+  "tracker": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "Dino tracker black",
+        "script": "GP Script\ndepends 'Dino Modules'\n\nscript 60 30 ('Dino tracker black' '3')\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "Dino tracker white",
+        "script": "GP Script\ndepends 'Dino Modules'\n\nscript 60 129 ('Dino tracker white' '3')\n\n"
+      },
+      {
+        "file": "scriptImage3.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Dino Modules' 'LED Display'\n\nscript 60 228 {\nwhenButtonPressed 'A'\n'[display:mbDisplayOff]'\nforever {\n  for i 5 {\n    if ('Dino tracker black' i) {\n      '[display:mbPlot]' i 3\n    } else {\n      '[display:mbUnplot]' i 3\n    }\n  }\n  waitMillis 100\n}\n}\n\n"
+      }
+    ]
+  },
+  "voice": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "Dino ASR command",
+        "script": "GP Script\ndepends 'Dino Modules'\n\nscript 60 30 ('Dino ASR command')\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Dino Modules'\n\nscript 60 129 {\nwhenButtonPressed 'A'\nforever {\n  local 'cmd' ('Dino ASR command')\n  if (cmd > 0) {\n    sayIt cmd\n  }\n  waitMillis 100\n}\n}\n\n"
+      },
+      {
+        "file": "scriptImage3.png",
+        "selector": "Dino ASR play",
+        "script": "GP Script\ndepends 'Dino Modules'\n\nscript 60 536 {\n'Dino ASR play' 19\n}\n\n"
+      }
+    ]
+  },
+  "morse": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'LED Display' 'Tone'\n\nscript 60 30 {\nwhenButtonPressed 'A'\n'[display:mbPlot]' 3 3\n'play tone' 'nt;c' 0 120\n'[display:mbDisplayOff]'\n}\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'LED Display' 'Tone'\n\nscript 60 261 {\nwhenButtonPressed 'B'\n'[display:mbPlot]' 3 3\n'play tone' 'nt;c' 0 360\n'[display:mbDisplayOff]'\n}\n\n"
+      }
+    ]
+  },
+  "game": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 30 {\nwhenButtonPressed 'A'\nrepeat 4 {\n  'DINO face mood' 'sleepy'\n  waitMillis 500\n  'DINO face mood' 'happy'\n  waitMillis 500\n}\n}\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Tone'\n\nscript 60 393 {\nwhenButtonPressed 'B'\n'play tone' 'nt;g' 0 120\n}\n\n"
+      }
+    ]
+  },
+  "pixels-first": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "[display:mbDisplay]",
+        "script": "GP Script\ndepends 'LED Display'\n\nscript 24 24 {\n'[display:mbDisplay]' 15237440\n}\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "[display:mbDisplayOff]",
+        "script": "GP Script\ndepends 'LED Display'\n\nscript 205 35 {\n'[display:mbDisplayOff]'\n}\n\n"
+      },
+      {
+        "file": "scriptImage3.png",
+        "selector": "[display:mbPlot]",
+        "script": "GP Script\ndepends 'LED Display'\n\nscript 205 95 {\n'[display:mbPlot]' 1 3\n}\n\n"
+      },
+      {
+        "file": "scriptImage4.png",
+        "selector": "[display:mbUnplot]",
+        "script": "GP Script\ndepends 'LED Display'\n\nscript 205 155 {\n'[display:mbUnplot]' 1 3\n}\n\n"
+      },
+      {
+        "file": "scriptImage5.png",
+        "selector": "[display:mbDisplayOff]",
+        "script": "GP Script\ndepends 'LED Display'\n\nscript 24 230 {\n'[display:mbDisplayOff]'\n'[display:mbPlot]' 1 3\nwaitMillis 300\n'[display:mbUnplot]' 1 3\n'[display:mbPlot]' 2 3\nwaitMillis 300\n'[display:mbUnplot]' 2 3\n}\n\n"
+      }
+    ]
+  },
+  "motion-square": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "repeat",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 30 {\nrepeat 4 {\n  'DINO move for msecs' 'cocube;forward' 20 400\n  waitMillis 500\n  'DINO rotate for msecs' 'cocube;left' 20 300\n  waitMillis 500\n}\n}\n\n"
+      }
+    ]
+  },
+  "broadcast-truck": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "whenBroadcastReceived",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 24 24 {\nwhenBroadcastReceived 'go!'\n'DINO move for msecs' 'cocube;forward' 30 600\n}\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "whenBroadcastReceived",
+        "script": "GP Script\ndepends 'Tone'\n\nscript 24 155 {\nwhenBroadcastReceived 'go!'\n'play tone' 'nt;c' 0 300\n'play tone' 'nt;g' 0 300\n}\n\n"
+      },
+      {
+        "file": "scriptImage3.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 24 300 {\nwhenButtonPressed 'A'\n'[io:dinoVolume]' 5\nsendBroadcast 'go!'\n}\n\n"
+      }
+    ]
+  },
+  "broadcast-keyboard": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "whenBroadcastReceived",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 24 24 {\nwhenBroadcastReceived 'w'\n'DINO move' 'cocube;forward' 40\n}\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "whenBroadcastReceived",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 24 140 {\nwhenBroadcastReceived 's'\n'DINO move' 'cocube;backward' 40\n}\n\n"
+      },
+      {
+        "file": "scriptImage3.png",
+        "selector": "whenBroadcastReceived",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 24 256 {\nwhenBroadcastReceived 'a'\n'DINO rotate for msecs' 'cocube;left' 30 1000\n}\n\n"
+      },
+      {
+        "file": "scriptImage4.png",
+        "selector": "whenBroadcastReceived",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 24 372 {\nwhenBroadcastReceived 'd'\n'DINO rotate for msecs' 'cocube;right' 30 1000\n}\n\n"
+      },
+      {
+        "file": "scriptImage5.png",
+        "selector": "whenBroadcastReceived",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 24 488 {\nwhenBroadcastReceived 'w-up'\n'DINO wheels brake'\n}\n\n"
+      },
+      {
+        "file": "scriptImage6.png",
+        "selector": "whenBroadcastReceived",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 24 604 {\nwhenBroadcastReceived 's-up'\n'DINO wheels brake'\n}\n\n"
+      },
+      {
+        "file": "scriptImage7.png",
+        "selector": "whenBroadcastReceived",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 24 720 {\nwhenBroadcastReceived 'a-up'\n'DINO wheels brake'\n}\n\n"
+      },
+      {
+        "file": "scriptImage8.png",
+        "selector": "whenBroadcastReceived",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 24 836 {\nwhenBroadcastReceived 'd-up'\n'DINO wheels brake'\n}\n\n"
+      },
+      {
+        "file": "scriptImage9.png",
+        "selector": "whenBroadcastReceived",
+        "script": "GP Script\ndepends 'Dino Modules'\n\nscript 24 952 {\nwhenBroadcastReceived 'j'\n'Dino gripper open'\n}\n\n"
+      },
+      {
+        "file": "scriptImage10.png",
+        "selector": "whenBroadcastReceived",
+        "script": "GP Script\ndepends 'Dino Modules'\n\nscript 24 1068 {\nwhenBroadcastReceived 'k'\n'Dino gripper close'\n}\n\n"
+      }
+    ]
+  },
+  "eyes-wake": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 30 {\nwhenButtonPressed 'A'\n'DINO face mood' 'sleepy'\nwaitMillis 1000\n'[tft:dinoFaceColor]' (colorSwatch 0 180 160 255)\n'DINO face mood' 'surprised'\n'[io:dinoVolume]' 5\n'DINO roar'\n'DINO face mood' 'happy'\n}\n\n"
+      }
+    ]
+  },
+  "music-beat": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "local",
+        "script": "GP Script\ndepends 'Tone'\n\nscript 60 30 {\nlocal 'beat' 300\nrepeat 2 {\n  'play tone' 'nt;c' 0 beat\n  'play tone' 'nt;d' 0 beat\n  'play tone' 'nt;e' 0 beat\n  'play tone' 'nt;c' 0 beat\n}\n}\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "play tone",
+        "script": "GP Script\ndepends 'Tone'\n\nscript 60 393 {\n'play tone' 'nt;c' 0 200\n'play tone' 'nt;c' 0 200\n'play tone' 'nt;g' 0 200\n'play tone' 'nt;g' 0 200\n'play tone' 'nt;a' 0 200\n'play tone' 'nt;a' 0 200\n'play tone' 'nt;g' 0 400\n}\n\n"
+      }
+    ]
+  },
+  "map-square": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "repeat",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 30 {\nrepeat 4 {\n  'DINO move by step' 'cocube;forward' 30 50\n  waitMillis 400\n  'DINO rotate by degree' 'cocube;left' 30 90\n  waitMillis 400\n}\n}\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "DINO rotate to angle",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 349 {\n'DINO rotate to angle' 0 30\n'DINO move by step' 'cocube;forward' 30 50\n'DINO rotate to angle' 90 30\n'DINO move by step' 'cocube;forward' 30 50\n'DINO rotate to angle' 180 30\n'DINO move by step' 'cocube;forward' 30 50\n'DINO rotate to angle' 270 30\n'DINO move by step' 'cocube;forward' 30 50\n}\n\n"
+      }
+    ]
+  },
+  "map-maze": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "DINO move to",
+        "script": "GP Script\ndepends 'Dino'\n\nscript 60 30 {\n'DINO move to' 25 125 40\n'DINO move to' 175 125 40\n'DINO move to' 175 175 40\n'DINO move to' 275 175 40\n'DINO move to' 175 175 40\n'DINO move to' 175 25 40\n'DINO move to' 125 25 40\n'DINO move to' 175 25 40\n'DINO move to' 175 75 40\n'DINO move to' 275 75 40\n'DINO move to' 275 25 40\n}\n\n"
+      }
+    ]
+  },
+  "map-replay": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Dino' 'TFT'\n\nscript 24 24 {\nwhenButtonPressed 'A'\n'[tft:clear]'\nif ((size list_x) == 0) {\n  list_x = ('[data:makeList]')\n  list_y = ('[data:makeList]')\n  num = 0\n}\nif ('DINO on the mat') {\n  '[data:addLast]' ('DINO position_X') list_x\n  '[data:addLast]' ('DINO position_Y') list_y\n  num += 1\n  sendBroadcast 'show number'\n}\n}\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "whenBroadcastReceived",
+        "script": "GP Script\ndepends 'LED Display' 'Tone'\n\nscript 24 420 {\nwhenBroadcastReceived 'show number'\ndisplayCharacter num\n'play tone' 'nt;c' 0 150\n'play tone' 'nt;g' 0 150\nwaitMillis 200\n}\n\n"
+      },
+      {
+        "file": "scriptImage3.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Dino' 'LED Display' 'Tone'\n\nscript 24 620 {\nwhenButtonPressed 'B'\nnum = 0\ndisplayCharacter num\nforever {\n  if ((size list_x) != 0) {\n    'DINO move to' (at 1 list_x) (at 1 list_y) 40\n    '[display:mbDisplayOff]'\n    '[data:delete]' 1 list_x\n    '[data:delete]' 1 list_y\n    num += 1\n    displayCharacter num\n    'play tone' 'nt;c' 0 150\n    'play tone' 'nt;g' 0 150\n  } else {\n    waitMillis 300\n    '[display:mbDisplayOff]'\n    exitLoop\n  }\n}\n}\n\n"
+      }
+    ]
+  },
+  "music-slide": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "whenStarted",
+        "script": "GP Script\ndepends 'Dino' 'Tone'\n\nscript 60 30 {\nwhenStarted\n'[io:dinoVolume]' 5\nlocal 'last' -1\nforever {\n  local 'key' ('DINO card ID')\n  if (key != last) {\n    stopTone\n    if (and (key >= 60) (key <= 84)) {\n      tone_startMIDIKey key\n    }\n    last = key\n  }\n  waitMillis 10\n}\n}\n\n"
+      }
+    ]
+  },
+  "morse-read": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "whenStarted",
+        "script": "GP Script\n\nscript 24 24 {\nwhenStarted\nbuff = ''\ncodes = ('[data:split]' '.- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --..' ' ')\nletters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'\n}\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'LED Display' 'Tone'\n\nscript 24 280 {\nwhenButtonPressed 'B'\n'[display:mbDisplayOff]'\n'[display:mbPlot]' 3 3\nresetTimer\ntone_startNote 'nt;c' 0\nwaitUntil (not (buttonB))\nstopTone\n'[display:mbDisplayOff]'\nif ((timer) <= 200) {\n  sayIt '.'\n  buff = ('[data:join]' buff '.')\n} else {\n  sayIt '-'\n  buff = ('[data:join]' buff '-')\n}\nresetTimer\n}\n\n"
+      },
+      {
+        "file": "scriptImage3.png",
+        "selector": "whenCondition",
+        "script": "GP Script\ndepends 'LED Display'\n\nscript 24 820 {\nwhenCondition (and (and ((timer) >= 1000) ((size buff) > 0)) (not (buttonB)))\nlocal 'index' ('[data:find]' buff codes)\nif (index > 0) {\n  displayCharacter (at index letters)\n} else {\n  displayCharacter '?'\n}\nsayIt buff\nbuff = ''\n}\n\n"
+      }
+    ]
+  },
+  "gripper-carry": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "Dino gripper open",
+        "script": "GP Script\ndepends 'Dino' 'Dino Modules'\n\nscript 60 30 {\n'Dino gripper open'\n'DINO move to' 25 125 40\n'DINO move to' 75 125 40\n'Dino gripper close'\n'DINO move to' 175 125 40\n'DINO move to' 175 75 40\n'DINO move to' 275 75 40\n'DINO rotate to angle' 180 30\n'Dino gripper open'\n}\n\n"
+      }
+    ]
+  },
+  "lights-run": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "neoPixelAttach",
+        "script": "GP Script\ndepends 'NeoPixel'\n\nscript 60 30 {\nneoPixelAttach 48 16\nclearNeoPixels\nfor i 48 {\n  setNeoPixelColor i (colorSwatch 20 0 0 255)\n  waitMillis 80\n  setNeoPixelColor i (colorSwatch 0 0 0 255)\n}\n}\n\n"
+      },
+      {
+        "file": "scriptImage2.png",
+        "selector": "neoPixelAttach",
+        "script": "GP Script\ndepends 'NeoPixel'\n\nscript 60 393 {\nneoPixelAttach 48 16\nclearNeoPixels\nsetNeoPixelColor 1 (colorSwatch 20 0 0 255)\nsetNeoPixelColor 2 (colorSwatch 0 20 0 255)\nsetNeoPixelColor 3 (colorSwatch 0 0 20 255)\nforever {\n  rotateNeoPixelsBy 1\n  waitMillis 100\n}\n}\n\n"
+      }
+    ]
+  },
+  "lights-hue": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "neoPixelAttach",
+        "script": "GP Script\ndepends 'NeoPixel'\n\nscript 60 30 {\nneoPixelAttach 48 16\nclearNeoPixels\nfor i 48 {\n  setNeoPixelColor i (colorSwatch 180 0 0 255)\n  NeoPixel_shift_color i (i * 5)\n}\nforever {\n  NeoPixel_shift_all_colors 10\n  waitMillis 100\n}\n}\n\n"
+      }
+    ]
+  },
+  "distance-follow": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Dino' 'Dino Modules' 'LED Display'\n\nscript 60 30 {\nwhenButtonPressed 'A'\nforever {\n  local 'mm' ('Dino ToF distance')\n  if (or (mm < 60) (mm > 300)) {\n    '[display:mbDisplay]' 15237440\n    'DINO wheels brake'\n  } (mm > 180) {\n    '[display:mbDisplay]' 4347332\n    'DINO move' 'cocube;forward' 25\n  } (mm < 120) {\n    '[display:mbDisplay]' 4674692\n    'DINO move' 'cocube;backward' 25\n  } else {\n    '[display:mbDisplay]' 15237440\n    'DINO wheels brake'\n  }\n  waitMillis 50\n}\n}\n\n"
+      }
+    ]
+  },
+  "tracker-drive": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Dino' 'Dino Modules'\n\nscript 60 30 {\nwhenButtonPressed 'A'\nforever {\n  if (or ('Dino tracker black' 'all') ('Dino tracker white' 'all')) {\n    'DINO wheels brake'\n  } ('Dino tracker black' '1') {\n    'DINO set wheels' 10 40\n  } ('Dino tracker black' '5') {\n    'DINO set wheels' 40 10\n  } ('Dino tracker black' '2') {\n    'DINO set wheels' 20 40\n  } ('Dino tracker black' '4') {\n    'DINO set wheels' 40 20\n  } ('Dino tracker black' '3') {\n    'DINO set wheels' 40 40\n  } else {\n    'DINO wheels brake'\n  }\n}\n}\n\n"
+      }
+    ]
+  },
+  "voice-drive": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Dino' 'Dino Modules'\n\nscript 60 30 {\nwhenButtonPressed 'A'\nforever {\n  local 'cmd' ('Dino ASR command')\n  if (cmd == 19) {\n    'DINO move' 'cocube;forward' 25\n  } (cmd == 20) {\n    'DINO move' 'cocube;backward' 25\n  } (cmd == 21) {\n    'DINO wheels brake'\n  }\n  waitMillis 100\n}\n}\n\n"
+      }
+    ]
+  },
+  "game-score": {
+    "prefix": "https://cocube.fun/blocks/",
+    "blocks": [
+      {
+        "file": "scriptImage1.png",
+        "selector": "whenButtonPressed",
+        "script": "GP Script\ndepends 'Dino' 'LED Display'\n\nscript 60 30 {\nwhenButtonPressed 'A'\nlocal 'score' 0\nrepeat 4 {\n  'DINO face mood' 'sleepy'\n  waitMillis (random 500 1600)\n  local 'ready' (not (buttonB))\n  'DINO face mood' 'happy'\n  resetTimer\n  repeatUntil ((timer) >= 500) {\n    if (and ready (buttonB)) {\n      score = (score + 1)\n      ready = false\n    }\n    waitMillis 10\n  }\n}\n'[display:mbDisplayOff]'\ndisplayCharacter score\nsayIt score\n}\n\n"
+      }
+    ]
+  }
+}

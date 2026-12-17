@@ -1,0 +1,17 @@
+welcome|Your first program|Can you make the dinosaur wake up and fall asleep on its own?
+connect|Connect ByteDino|Choose Bluetooth or a USB data cable. You only need one connection.
+eyes|Switch faces with A and B|Use the buttons on the robot to change expressions without clicking the screen.
+pixels|A running light on a 5 × 5 display|How can a dot travel across the screen when each light stays in its own square?
+music|Play a tune|A note can be long or short. Listen to three notes, then try a familiar tune.
+motion|Can ByteDino drive a square?|Drive one side and turn a corner. Do that four times. Will ByteDino end up where it started?
+map|Navigate a maze with coordinates|Where is the robot in the maze? On the 300 × 200 positioning mat, the top left is (0, 0). X increases to the right and Y increases downwards.
+music-map|Play the music mat|Each key has a number. Feed that number to Tone to play the corresponding note.
+broadcast|Broadcast a cue for lights and music|The first note plays after the last light goes out. How can we start both together?
+gripper|Carry a dinosaur egg with the gripper|Find the gripper blocks in ByteDino Modules. Start with empty jaws.
+lights|Chasing colours on a NeoPixel strip|Light the whole panel in a single color and use a button to turn it off.
+distance|Measure distance and follow a hand|Use a ruler and a stiff card to compare a sensor reading with a measurement you can see.
+light|Measure light and shade|Will the number rise or fall when you shade the sensor?
+tracker|Follow a line with five sensors|If the line is on the left, should the left wheel speed up or slow down?
+voice|Give the robot spoken commands|Choose two phrases from the command list for your external speech module.
+morse|Send and decode Morse code|A dot is a short tone. A dash lasts three times as long. Use A for dots and B for dashes.
+game|Press B for a happy face|The smile pops up at random for just half a second! Add anti-cheat and automatic scoring to beat your own record or challenge a friend.

@@ -1,0 +1,17 @@
+welcome|Tu primer programa|¿Puedes hacer que el dinosaurio se despierte y vuelva a dormir sin ayuda?
+connect|Conecta ByteDino|Elige Bluetooth o un cable USB de datos. Basta con una de las dos conexiones.
+eyes|Dos botones, dos expresiones|Cambia la expresión del robot con los botones sin tocar la pantalla del editor.
+pixels|Un punto en movimiento|Si cada luz ocupa una casilla fija, ¿cómo puede un punto recorrer la pantalla?
+music|Toca una melodía|Una misma nota puede ser corta o larga. Escucha tres notas y prueba una canción conocida.
+motion|Un cuadrado con ByteDino|Avanza un lado y gira en la esquina. Si lo haces cuatro veces, ¿volverás al punto de partida?
+map|Coordenadas para un laberinto|¿Dónde está el robot en el laberinto? En el tapete de posicionamiento de 300 × 200, la esquina superior izquierda es (0, 0). X aumenta hacia la derecha e Y hacia abajo.
+music-map|Toca el tapete musical|Cada tecla tiene un número. El bloque de Tonos lo convierte en una nota.
+broadcast|Un mensaje para las luces y la música|La primera nota suena cuando se apaga la última luz. ¿Cómo hacemos para que empiecen a la vez?
+gripper|Transporta un huevo de dinosaurio con la pinza|Busca los bloques de la pinza en Módulos ByteDino. Prueba primero sin sujetar nada.
+lights|Luces de colores en movimiento|Enciende todo el panel de un color y usa otro botón para apagarlo.
+distance|Mide distancias y sigue la mano|Con una regla y una cartulina puedes comparar lo que mide el sensor con lo que ves.
+light|Mide la luz y la sombra|Al tapar el sensor con la mano, ¿subirá o bajará el número?
+tracker|Sigue la línea con cinco sensores|Si la línea queda a la izquierda, ¿debe acelerar o frenar la rueda izquierda?
+voice|Dirige el robot con la voz|Elige dos frases de la lista de órdenes de tu módulo externo de voz.
+morse|Envía y descifra código morse|Un punto es un sonido corto. Una raya dura el triple. Usa A para los puntos y B para las rayas.
+game|Pulsa B al ver la cara feliz|¡La sonrisa aparece al azar durante solo medio segundo! Añade control antitrampas y puntuación automática para superar tu récord o competir con un amigo.

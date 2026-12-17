@@ -1,0 +1,1251 @@
+projectName 'ByteDino-map-square'
+
+module main
+author ByteDino
+version 1 0
+description ''
+
+script 60 30 {
+repeat 4 {
+  'DINO move by step' 'cocube;forward' 30 50
+  waitMillis 400
+  'DINO rotate by degree' 'cocube;left' 30 90
+  waitMillis 400
+}
+}
+
+script 60 349 {
+'DINO rotate to angle' 0 30
+'DINO move by step' 'cocube;forward' 30 50
+'DINO rotate to angle' 90 30
+'DINO move by step' 'cocube;forward' 30 50
+'DINO rotate to angle' 180 30
+'DINO move by step' 'cocube;forward' 30 50
+'DINO rotate to angle' 270 30
+'DINO move by step' 'cocube;forward' 30 50
+}
+
+
+module Dino
+author unknown
+version 1 6
+depends 'Robots/Dino Modules' TFT 'LED Display' Tone
+choices cocube_rotate_Menu 'cocube;left' 'cocube;right'
+choices cocube_move_Menu 'cocube;forward' 'cocube;backward'
+choices dino_face_moods calm happy sleepy angry surprised sad
+choices cocube_emoji_Menu happy naughty 'star-struck' kiss laughing neutral smug crying sleeping awkward shocked nerdy cool scared angry cold hot nauseated vomiting dizzy
+description 'ByteDino robot library. Location and navigation use the CoMaps positioning mat. The TFT blocks draw on the programming page.'
+variables _dino_motion _dino_left _dino_right _dino_tracking _dino_target_x _dino_target_y _dino_target_speed _dino_track_since _dino_track_dx _dino_track_dy _dino_track_arrived
+
+  spec ' ' 'DINO move for msecs' 'move _ at _ speed (0-50) for _ msecs' 'menu.cocube_move_Menu num num' 'cocube;forward' 40 1000
+  spec ' ' 'DINO rotate for msecs' 'rotate _ at _ speed (0-50) for _ msecs' 'menu.cocube_rotate_Menu num num' 'cocube;left' 30 1000
+  space
+  spec ' ' 'DINO move' 'move _ at _ speed (0-50)' 'menu.cocube_move_Menu num' 'cocube;forward' 40
+  spec ' ' 'DINO rotate' 'rotate _ at _ speed (0-50)' 'menu.cocube_rotate_Menu num' 'cocube;left' 30
+  spec ' ' 'DINO set wheels' 'set wheel left _ right _ (-50 to 50)' 'num num' 40 20
+  space
+  spec ' ' 'DINO wheels stop' 'wheels stop'
+  spec ' ' 'DINO wheels brake' 'wheels brake'
+  space
+  spec 'r' 'DINO position_X' 'X position'
+  spec 'r' 'DINO position_Y' 'Y position'
+  spec 'r' 'DINO direction' 'direction'
+  space
+  spec ' ' 'DINO move by step' 'move _ at _ speed (0-50) by _ steps' 'menu.cocube_move_Menu num num' 'cocube;forward' 40 50
+  spec ' ' 'DINO rotate by degree' 'rotate _ at _ speed (0-50) by _ degrees' 'menu.cocube_rotate_Menu num num' 'cocube;left' 30 90
+  space
+  spec ' ' 'DINO rotate to angle' 'rotate to angle _ at _ speed (0-50)' 'num num' 0 30
+  spec ' ' 'DINO point towards' 'point towards X _ Y _ at _ speed (0-50)' 'num num num' 0 0 30
+  spec ' ' 'DINO move to' 'move to X _ Y _ at _ speed (0-50)' 'num num num' 0 0 40
+  space
+  spec 'r' 'DINO on the mat' 'on the mat'
+  spec 'r' 'DINO card ID' 'card ID'
+  space
+  spec ' ' 'DINO set emoji' 'set emoji _ scale _' 'menu.cocube_emoji_Menu menu.range:1-5' 'happy' 4
+  spec ' ' 'DINO face mood' 'show pixel eyes _' 'menu.dino_face_moods' 'calm'
+  spec ' ' '[tft:dinoFaceLook]' 'pixel eyes look at X _ Y _ (-100 to 100)' 'num num' 0 0
+  spec ' ' '[tft:dinoFaceBlink]' 'blink pixel eyes'
+  spec ' ' '[tft:dinoFaceColor]' 'set pixel eyes color _' 'color'
+  spec ' ' '[tft:dinoFaceEnable]' 'enable pixel eyes _' 'bool' true
+  space
+  spec ' ' 'DINO roar' 'play dinosaur roar and wait'
+  spec ' ' '[io:dinoVolume]' 'set sound effect volume _ % (0 to 30)' 'num' 8
+  space
+  spec ' ' 'DINO draw ArUco marker on TFT' 'draw ArUco marker on TFT _' 'num' 0
+  spec ' ' 'DINO draw AprilTag on TFT' 'draw AprilTag on TFT _' 'num' 0
+  spec 'r' 'DINO battery percentage' 'battery percentage'
+  advanced
+  spec ' ' 'DINO track target' 'track target X _ Y _ at _ speed (0-50)' 'num num num' 0 0 40
+
+to 'DINO battery percentage' {
+  local 'battery_mv' ((32 * ('[misc:rescale]' (analogReadOp 2) 0 1023 0 3300)) / 10)
+  return (maximum 0 (minimum 100 ((battery_mv - 6800) / 16)))
+}
+
+to 'DINO card ID' {
+  return ('[sensors:cube_index]')
+}
+
+to 'DINO direction' {
+  return ('[sensors:position_yaw]')
+}
+
+to 'DINO draw AprilTag on TFT' id {
+  '[tft:aprilTag]' id
+}
+
+to 'DINO draw ArUco marker on TFT' id {
+  '[tft:aruco]' id
+}
+
+to 'DINO face mood' mood {
+  local 'moods' ('[data:makeList]' 'calm' 'happy' 'sleepy' 'angry' 'surprised' 'sad')
+  local 'index' ('[data:find]' mood moods)
+  if (index < 1) {
+    local 'legacy' ('[data:makeList]' 'dino-face;calm' 'dino-face;happy' 'dino-face;sleepy' 'dino-face;angry' 'dino-face;surprised' 'dino-face;sad')
+    index = ('[data:find]' mood legacy)
+  }
+  '[tft:dinoFaceMood]' (maximum 0 (index - 1))
+}
+
+to 'DINO move' direction speed {
+  local 'signed_speed' ('_dino signed speed' direction speed)
+  'DINO set wheels' signed_speed signed_speed
+}
+
+to 'DINO move by step' direction speed steps {
+  local 'signed_speed' ('_dino signed speed' direction speed)
+  if (or (signed_speed == 0) (steps <= 0)) {
+    return
+  }
+  if (not ('_dino require position')) {
+    return
+  }
+  local 'x' ('DINO position_X')
+  local 'y' ('DINO position_Y')
+  local 'start' (millisOp)
+  local 'motion' 0
+  repeatUntil (not ('_dino may navigate' motion start)) {
+    if (('_dino distance' (x - ('DINO position_X')) (y - ('DINO position_Y'))) >= (maximum 1 (steps - 2))) {exitLoop}
+    motion = ('_dino update wheels' signed_speed signed_speed 250)
+    if (motion == 0) {
+      return
+    }
+    waitMillis 50
+  }
+  '_dino brake motion' motion
+}
+
+to 'DINO move for msecs' direction speed time {
+  local 'signed_speed' ('_dino signed speed' direction speed)
+  '_dino timed drive' signed_speed signed_speed time
+}
+
+to 'DINO move to' x y speed {
+  speed = (maximum 0 (minimum 50 speed))
+  if (speed == 0) {
+    return
+  }
+  if (not ('_dino require position')) {
+    return
+  }
+  local 'start' (millisOp)
+  local 'motion' 0
+  local 'last_dx' (x - ('DINO position_X'))
+  local 'last_dy' (y - ('DINO position_Y'))
+  repeatUntil (not ('_dino may navigate' motion start)) {
+    local 'dx' (x - ('DINO position_X'))
+    local 'dy' (y - ('DINO position_Y'))
+    if ('_dino reached target' dx dy last_dx last_dy) {
+      exitLoop
+    }
+    local 'next' ('_dino navigate wheels' dx dy speed)
+    if (next == 0) {
+      exitLoop
+    }
+    motion = next
+    last_dx = dx
+    last_dy = dy
+    waitMillis 50
+  }
+  '_dino brake motion' motion
+}
+
+to 'DINO on the mat' {
+  return ('_dino on position mat')
+}
+
+to 'DINO point towards' x y speed {
+  if (not ('_dino require position')) {return}
+  local 'dx' (x - ('DINO position_X'))
+  local 'dy' (y - ('DINO position_Y'))
+  if (or (dx != 0) (dy != 0)) {
+    'DINO rotate to angle' (('[misc:atan2]' dy dx) / 100) speed
+  }
+}
+
+to 'DINO position_X' {
+  return (('[sensors:position_x]') / 64)
+}
+
+to 'DINO position_Y' {
+  return (('[sensors:position_y]') / 64)
+}
+
+to 'DINO roar' {
+  if ('[io:dinoRoar]') {repeatUntil (not ('[io:dinoRoarPlaying]')) {
+    waitMillis 10
+  }
+}
+}
+
+to 'DINO rotate' direction speed {
+  local 'signed_speed' ('_dino signed speed' direction speed)
+  'DINO set wheels' (0 - signed_speed) signed_speed
+}
+
+to 'DINO rotate by degree' direction speed degrees {
+  local 'signed_speed' ('_dino signed speed' direction speed)
+  if (or (signed_speed == 0) (degrees <= 1)) {
+    return
+  }
+  if (not ('_dino require position')) {
+    return
+  }
+  '_dino rotate through' signed_speed degrees
+}
+
+to 'DINO rotate for msecs' direction speed time {
+  local 'signed_speed' ('_dino signed speed' direction speed)
+  '_dino timed drive' (0 - signed_speed) signed_speed time
+}
+
+to 'DINO rotate to angle' angle speed {
+  speed = (maximum 0 (minimum 50 speed))
+  if (speed == 0) {
+    return
+  }
+  if (not ('_dino require position')) {
+    return
+  }
+  local 'error' ('_dino angle error' angle ('DINO direction'))
+  if (error < 0) {
+    speed = (0 - speed)
+  }
+  '_dino rotate through' speed (absoluteValue error)
+}
+
+to 'DINO set emoji' emoji scale {
+  '[tft:dinoEmoji]' emoji scale
+}
+
+to 'DINO set wheels' left right {
+  if (and (left == 0) (right == 0)) {
+    'DINO wheels stop'
+    return
+  }
+  if (and (left == -99) (right == -99)) {
+    'DINO wheels brake'
+    return
+  }
+  local 'motion' ('_dino update wheels' left right 1000)
+  if (motion == 0) {
+    return
+  }
+  _dino_left = left
+  _dino_right = right
+  _dino_tracking = false
+  _dino_motion = motion
+  sendBroadcast '_dino keep driving'
+}
+
+to 'DINO track target' x y speed {
+  speed = (maximum 0 (minimum 50 speed))
+  if (speed == 0) {
+    'DINO wheels stop'
+    return
+  }
+  if (not ('_dino require position')) {
+    return
+  }
+  local 'dx' (x - ('DINO position_X'))
+  local 'dy' (y - ('DINO position_Y'))
+  if (and (_dino_tracking == true) (and (x == _dino_target_x) (y == _dino_target_y))) {
+    if (_dino_track_arrived == true) {if (('_dino distance' (dx - _dino_track_dx) (dy - _dino_track_dy)) <= 3) {
+      return
+    }}
+    if ('[io:dino_is_running]' _dino_motion) {
+      _dino_target_speed = speed
+      _dino_track_since = (millisOp)
+      return
+    }
+  }
+  if (('_dino distance' dx dy) <= 3) {
+    '_dino brake motion' _dino_motion
+    _dino_motion = 0
+    return
+  }
+  local 'motion' ('_dino navigate wheels' dx dy speed)
+  if (motion == 0) {
+    sayIt 'ByteDino could not start following the target'
+    return
+  }
+  _dino_target_x = x
+  _dino_target_y = y
+  _dino_track_dx = dx
+  _dino_track_dy = dy
+  _dino_target_speed = speed
+  _dino_track_since = (millisOp)
+  _dino_tracking = true
+  _dino_track_arrived = false
+  _dino_motion = motion
+  sendBroadcast '_dino keep driving'
+}
+
+to 'DINO wheels brake' {
+  _dino_motion = 0
+  _dino_tracking = false
+  '[io:dino_brake]'
+}
+
+to 'DINO wheels stop' {
+  _dino_motion = 0
+  _dino_tracking = false
+  '[io:cocube_brake]'
+}
+
+to '_dino angle error' target actual {
+  return ((((target - actual) + 180) % 360) - 180)
+}
+
+to '_dino brake motion' motion {
+  if (and (motion != 0) ('[io:dino_is_running]' motion)) {'[io:dino_brake]'}
+}
+
+to '_dino distance' dx dy {
+  dx = (maximum -16383 (minimum 16383 dx))
+  dy = (maximum -16383 (minimum 16383 dy))
+  return ('[misc:sqrt]' ((dx * dx) + (dy * dy)))
+}
+
+to '_dino keep driving' {
+  forever {
+    local 'motion' _dino_motion
+    if (not ('[io:dino_is_running]' motion)) {
+      return
+    }
+    if (_dino_tracking == true) {
+      if (not ('_dino may navigate' motion _dino_track_since)) {
+        '_dino brake motion' motion
+        _dino_motion = 0
+        return
+      }
+      local 'dx' (_dino_target_x - ('DINO position_X'))
+      local 'dy' (_dino_target_y - ('DINO position_Y'))
+      if ('_dino reached target' dx dy _dino_track_dx _dino_track_dy) {
+        '_dino brake motion' motion
+        _dino_motion = 0
+        _dino_track_dx = dx
+        _dino_track_dy = dy
+        _dino_track_arrived = true
+        return
+      }
+      local 'next' ('_dino navigate wheels' dx dy _dino_target_speed)
+      if (next == 0) {
+        '_dino brake motion' motion
+        _dino_motion = 0
+        return
+      }
+      _dino_track_dx = dx
+      _dino_track_dy = dy
+      _dino_motion = next
+      waitMillis 50
+    } else {
+      _dino_motion = ('_dino update wheels' _dino_left _dino_right 1000)
+      waitMillis 150
+    }
+  }
+}
+
+to '_dino may navigate' motion start {
+  if ((millisSince start) >= 30000) {return false}
+  if (not ('_dino on position mat')) {return false}
+  return (or (motion == 0) ('[io:dino_is_running]' motion))
+}
+
+to '_dino navigate wheels' dx dy speed {
+  local 'heading' (('[misc:atan2]' dy dx) / 100)
+  local 'error' ('_dino angle error' heading ('DINO direction'))
+  if ((absoluteValue error) > 25) {
+    local 'turn' ('_dino turn speed' error speed)
+    return ('_dino update wheels' (0 - turn) turn 250)
+  }
+  local 'correction' ((speed * error) / 30)
+  return ('_dino update wheels' (speed - correction) (speed + correction) 250)
+}
+
+to '_dino on position mat' {
+  return ('[sensors:dino_position_valid]')
+}
+
+to '_dino reached target' dx dy last_dx last_dy {
+  if (('_dino distance' dx dy) <= 3) {return true}
+  local 'step_x' (last_dx - dx)
+  local 'step_y' (last_dy - dy)
+  comment 'Check the segment between samples. Reject large jumps and bound integer products.'
+  if (or ((absoluteValue step_x) > 64) ((absoluteValue step_y) > 64)) {
+    return false
+  }
+  if (or ((absoluteValue last_dx) > 67) ((absoluteValue last_dy) > 67)) {
+    return false
+  }
+  local 'length_squared' ((step_x * step_x) + (step_y * step_y))
+  if (length_squared == 0) {
+    return false
+  }
+  local 'projection' ((last_dx * step_x) + (last_dy * step_y))
+  if (or (projection < 0) (projection > length_squared)) {
+    return false
+  }
+  local 'cross' ((last_dx * step_y) - (last_dy * step_x))
+  return ((cross * cross) <= (9 * length_squared))
+}
+
+to '_dino require position' {
+  if ('_dino on position mat') {return true}
+  sayIt 'Place ByteDino on the CoMaps positioning mat'
+  return false
+}
+
+to '_dino rotate through' speed remaining {
+  local 'start' (millisOp)
+  local 'motion' 0
+  local 'last_angle' ('DINO direction')
+  repeatUntil (or (remaining <= 1) (not ('_dino may navigate' motion start))) {
+    motion = ('_dino update wheels' (0 - speed) speed 250)
+    if (motion == 0) {
+      return
+    }
+    waitMillis 50
+    if (not ('_dino on position mat')) {
+      exitLoop
+    }
+    local 'angle' ('DINO direction')
+    local 'turned' ('_dino angle error' angle last_angle)
+    last_angle = angle
+    if (speed < 0) {
+      turned = (0 - turned)
+    }
+    remaining = (remaining - turned)
+  }
+  '_dino brake motion' motion
+}
+
+to '_dino signed speed' direction speed {
+  speed = (maximum 0 (minimum 50 speed))
+  if (or (direction == 'cocube;backward') (direction == 'cocube;right')) {
+    return (0 - speed)
+  }
+  return speed
+}
+
+to '_dino timed drive' left right time {
+  if (and (left == 0) (right == 0)) {
+    'DINO wheels stop'
+    return
+  }
+  if (time <= 0) {
+    return
+  }
+  local 'start' (millisOp)
+  local 'remaining' time
+  local 'motion' 0
+  repeatUntil (remaining <= 0) {
+    local 'interval' (minimum remaining 100)
+    motion = ('_dino update wheels' left right (interval + 150))
+    if (motion == 0) {
+      sayIt 'ByteDino could not start the timed wheel movement'
+      return
+    }
+    waitMillis interval
+    if (not ('[io:dino_is_running]' motion)) {
+      return
+    }
+    remaining = (time - (millisSince start))
+  }
+  '_dino brake motion' motion
+}
+
+to '_dino turn speed' error speed {
+  local 'magnitude' (minimum (absoluteValue speed) (maximum 10 ((absoluteValue error) / 2)))
+  if (or (error < 0) (speed < 0)) {
+    return (0 - magnitude)
+  }
+  return magnitude
+}
+
+to '_dino update wheels' left right duration {
+  return ('[io:dino_set_wheels]' (maximum -50 (minimum 50 left)) (maximum -50 (minimum 50 right)) duration)
+}
+
+
+module 'Dino Modules'
+author unknown
+version 1 3
+depends '_Sensing/Gesture (PAJ7620)'
+choices dino_signal SCL SDA
+choices dino_tracker '1' '2' '3' '4' '5' all
+choices dino_adc A0 A1 A2
+description 'Modules connected to the ByteDino U10 port. The gripper and RGB strip default to SCL, and the strip defaults to 48 LEDs. Use the strip configuration block to change its signal line or LED count. Numeric sensor blocks return -1 on a communication failure. ToF returns -2 while the measurement is pending.'
+variables _dino_asr_seen _dino_asr_sequence _dino_gesture_ready _dino_strip_pin _dino_strip_count
+
+  spec ' ' 'Dino gripper open' 'Dino gripper open'
+  spec ' ' 'Dino gripper close' 'Dino gripper close'
+  spec ' ' 'Dino gripper degrees' 'Dino gripper degrees _ (0-70)' 'num' 70
+  spec ' ' 'Dino gripper stop' 'Dino gripper stop'
+  spec ' ' 'Dino gripper configure' 'Dino gripper signal on _' 'menu.dino_signal' 'SCL'
+  space
+  spec ' ' 'Dino strip configure' 'Dino strip _ LEDs signal on _' 'num menu.dino_signal' 48 'SCL'
+  spec ' ' 'Dino strip color' 'Dino strip color _' 'color'
+  spec ' ' 'Dino strip clear' 'Dino clear strip'
+  space
+  spec 'r' 'Dino ToF connected' 'Dino ToF connected?'
+  spec 'r' 'Dino ToF distance' 'Dino ToF distance (mm)'
+  space
+  spec 'r' 'Dino light level' 'Dino light level (raw)'
+  space
+  spec 'r' 'Dino ASR command' 'Dino ASR new command'
+  spec ' ' 'Dino ASR play' 'Dino ASR play command _' 'num' 19
+  space
+  spec 'r' 'Dino tracker black' 'Dino tracker _ on black?' 'menu.dino_tracker' '1'
+  spec 'r' 'Dino tracker white' 'Dino tracker _ on white?' 'menu.dino_tracker' '1'
+  space
+  spec 'r' 'Dino ADC connected' 'Dino ADC connected?'
+  spec 'r' 'Dino ADC voltage' 'Dino ADC _ voltage (mV)' 'menu.dino_adc' 'A0'
+  space
+  spec 'r' 'Dino gesture connected' 'Dino gesture connected?'
+  spec 'r' 'Dino gesture read' 'Dino gesture'
+  space
+  spec ' ' 'Dino servo position' 'Dino servo on _ to _ degrees (-90 to 90)' 'menu.dino_signal num' 'SCL' 0
+  spec ' ' 'Dino servo stop' 'Dino stop servo on _' 'menu.dino_signal' 'SCL'
+  space
+  spec ' ' 'Dino module power on' 'power on module'
+
+to 'Dino ADC connected' {
+  return ('[sensors:i2cExists]' 72)
+}
+
+to 'Dino ADC voltage' channel {
+  local 'config' 193
+  if (channel == 'A1') {
+    config = 209
+  } (channel == 'A2') {
+    config = 225
+  } (channel != 'A0') {
+    return -1
+  }
+  if (not ('[sensors:i2cWrite]' 72 ('[data:makeList]' 1 config 131))) {
+    return -1
+  }
+  waitMillis 9
+  local 'bytes' (newList 2)
+  if (not ('[sensors:i2cWrite]' 72 0)) {
+    return -1
+  }
+  if (('[sensors:i2cRead]' 72 bytes) != 2) {
+    return -1
+  }
+  local 'raw' (((at 1 bytes) << 8) | (at 2 bytes))
+  if (raw >= 32768) {
+    raw = (raw - 65536)
+  }
+  return (((maximum 0 raw) * 3) / 16)
+}
+
+to 'Dino ASR command' {
+  waitMillis 30
+  local 'bytes' (newList 2)
+  '[sensors:i2cWrite]' 100 2 false
+  if (('[sensors:i2cRead]' 100 bytes) != 2) {
+    _dino_asr_seen = false
+    return -1
+  }
+  local 'sequence' (at 1 bytes)
+  if (and (_dino_asr_seen == true) (sequence == _dino_asr_sequence)) {
+    return 0
+  }
+  _dino_asr_seen = true
+  _dino_asr_sequence = sequence
+  return (at 2 bytes)
+}
+
+to 'Dino ASR play' command {
+  if (and (command >= 0) (command <= 252)) {'[sensors:i2cWrite]' 100 ('[data:makeList]' 3 command (command + 3) 90)}
+}
+
+to 'Dino ToF connected' {
+  return ((i2cGet 41 192) == 238)
+}
+
+to 'Dino ToF distance' {
+  if (not ('[sensors:i2cWrite]' 41 ('[data:makeList]' 0 1))) {return -1}
+  waitMillis 70
+  local 'status' (i2cGet 41 20)
+  if (status < 0) {
+    return -1
+  }
+  if ((status & 1) == 0) {
+    return -2
+  }
+  local 'bytes' (newList 12)
+  if (not ('[sensors:i2cWrite]' 41 20)) {
+    return -1
+  }
+  if (('[sensors:i2cRead]' 41 bytes) != 12) {
+    return -1
+  }
+  if ((at 1 bytes) != 95) {
+    return -1
+  }
+  return (((at 11 bytes) << 8) | (at 12 bytes))
+}
+
+to 'Dino gesture connected' {
+  local 'connected' ('paj7620 connected')
+  if (not connected) {
+    _dino_gesture_ready = false
+  }
+  return connected
+}
+
+to 'Dino gesture read' {
+  if (not ('Dino gesture connected')) {return '?'}
+  if (_dino_gesture_ready != true) {
+    '_paj7620 setup'
+    _dino_gesture_ready = true
+  }
+  local 'flags' (i2cGet 115 67)
+  if (flags < 0) {
+    _dino_gesture_ready = false
+    return '?'
+  }
+  if ((flags & 1) != 0) {
+    return 'right'
+  }
+  if ((flags & 2) != 0) {
+    return 'left'
+  }
+  if ((flags & 4) != 0) {
+    return 'up'
+  }
+  if ((flags & 8) != 0) {
+    return 'down'
+  }
+  if ((flags & 16) != 0) {
+    return 'forward'
+  }
+  if ((flags & 32) != 0) {
+    return 'backward'
+  }
+  if ((flags & 64) != 0) {
+    return 'clockwise'
+  }
+  if ((flags & 128) != 0) {
+    return 'anti-clockwise'
+  }
+  return '?'
+}
+
+to 'Dino gripper close' {
+  '[io:dino_gripper_move]' 0
+}
+
+to 'Dino gripper configure' wire {
+  '[io:dino_gripper_config]' ('_dino signal pin' wire)
+}
+
+to 'Dino gripper degrees' degrees {
+  '[io:dino_gripper_move]' (maximum 0 (minimum 70 degrees))
+}
+
+to 'Dino gripper open' {
+  '[io:dino_gripper_move]' 70
+}
+
+to 'Dino gripper stop' {
+  '[io:dino_gripper_stop]'
+}
+
+to 'Dino light level' {
+  if (not ('[sensors:i2cWrite]' 35 33)) {return -1}
+  waitMillis 180
+  local 'bytes' (newList 2)
+  if (('[sensors:i2cRead]' 35 bytes) != 2) {
+    return -1
+  }
+  return (((at 1 bytes) << 8) | (at 2 bytes))
+}
+
+to 'Dino module power on' {
+  '[io:dino_module_power_on]'
+}
+
+to 'Dino servo position' wire degrees {
+  '[io:setServo]' ('_dino signal pin' wire) (1500 - (10 * (maximum -90 (minimum 90 degrees))))
+}
+
+to 'Dino servo stop' wire {
+  '[io:setServo]' ('_dino signal pin' wire) 0
+}
+
+to 'Dino strip clear' {
+  'Dino strip color' 0
+}
+
+to 'Dino strip color' color {
+  if (_dino_strip_count < 1) {
+    _dino_strip_pin = ('_dino signal pin' 'SCL')
+    _dino_strip_count = 48
+  }
+  '[display:neoPixelSetPin]' _dino_strip_pin false
+  '[display:neoPixelSetRGB]' false
+  '[display:neoPixelSend]' (newList _dino_strip_count color)
+}
+
+to 'Dino strip configure' count wire {
+  local 'signal' ('_dino signal pin' wire)
+  if (and (signal >= 0) (and (count >= 1) (count <= 64))) {
+    _dino_strip_pin = signal
+    _dino_strip_count = count
+    'Dino strip clear'
+  }
+}
+
+to 'Dino tracker black' which {
+  local 'value' ('_dino tracker value')
+  if (value < 0) {
+    return false
+  }
+  if (which == 'all') {
+    return (value == 7)
+  }
+  return (((value >> (8 - which)) & 1) == 0)
+}
+
+to 'Dino tracker white' which {
+  local 'value' ('_dino tracker value')
+  if (value < 0) {
+    return false
+  }
+  if (which == 'all') {
+    return (value == 255)
+  }
+  return (((value >> (8 - which)) & 1) == 1)
+}
+
+to '_dino signal pin' wire {
+  if (wire == 'SCL') {return 16}
+  if (wire == 'SDA') {return 17}
+  return -1
+}
+
+to '_dino tracker value' {
+  if (not ('[sensors:i2cWrite]' 32 255)) {return -1}
+  local 'bytes' (newList 1)
+  if (('[sensors:i2cRead]' 32 bytes) != 1) {
+    return -1
+  }
+  return (at 1 bytes)
+}
+
+
+module 'LED Display' Output
+author MicroBlocks
+version 1 21
+choices led_imageMenu heart 'small heart' yes no happy sad confused angry asleep surprised silly fabulous meh 't-shirt' 'roller skate' duck house tortoise butterfly 'stick figure' ghost sword giraffe skull umbrella snake rabbit cow 'quarter note' 'eight note' pitchfork target triangle 'left triangle' 'chess board' diamond 'small diamond' square 'small square' scissors
+description 'Display primitives for the 5x5 LED display on the BBC micro:bit, Calliope mini and M5Atom Matrix. 
+
+Boards with TFT displays (such as the Citilab ED1 or the M5Stack family) support these primitives with a simulated "fat pixel" display.
+
+Visit our [wiki](https://wiki.microblocks.fun/en/libraries "wiki") for more information.
+'
+variables _stop_scrolling_text
+
+  spec ' ' '[display:mbDisplay]' 'display _' 'microbitDisplay' 15237440
+  spec ' ' 'led_displayImage' 'display image _ : x _ y _' 'menu.led_imageMenu num num' 'happy' 1 1
+  spec ' ' '[display:mbDisplayOff]' 'clear display'
+  space
+  spec ' ' '[display:mbPlot]' 'plot x _ y _' 'num num' 3 3
+  spec ' ' '[display:mbUnplot]' 'unplot x _ y _' 'num num' 3 3
+  space
+  spec ' ' 'displayCharacter' 'display character _' 'str' 'A'
+  spec ' ' 'scroll_text' 'scroll text _ : pausing _ ms' 'str num' 'HELLO ROSA!' 100
+  spec ' ' 'stopScrollingText' 'stop scrolling'
+  advanced
+  spec ' ' 'set display color' 'set display color _' 'color'
+  spec 'r' 'led_image' 'LED image #BR# _' 'microbitDisplay' 15237440
+  spec ' ' 'display2x5Number' 'display number (0-99)  _' 'num' 10
+  space
+  spec 'r' '_led_namedImage' '_led_namedImage _' 'menu.led_imageMenu' 'happy'
+  spec 'r' '_led_imageData' '_led_imageData'
+
+to _led_imageData {
+  return 'heart:4685802,small heart:145728,yes:2269696,no:18157905,happy:15237440,sad:18284864,confused:22348096,angry:23036241,asleep:459616,surprised:4526090,silly:25984017,fabulous:15008639,meh:2236443,t-shirt:15154043,roller skate:11534104,duck:489702,house:10976708,tortoise:359872,butterfly:29332475,stick figure:18158564,ghost:23068334,sword:4657284,giraffe:10946627,skull:15171246,umbrella:6460398,snake:469859,rabbit:16104613,cow:4685361,quarter note:7573636,eight note:7590276,pitchfork:4357813,target:4681156,triangle:1026176,left triangle:32805985,chess board:11184810,diamond:4539716,small diamond:141440,square:33080895,small square:469440,scissors:20287859,'
+}
+
+to _led_namedImage name {
+  local 'data' (_led_imageData)
+  local 'i' ('[data:find]' name data)
+  if (i == -1) {
+    comment 'Name not found'
+    return 0
+  }
+  local 'start' (('[data:find]' ':' data i) + 1)
+  local 'end' (('[data:find]' ',' data i) - 1)
+  return ('[data:convertType]' ('[data:copyFromTo]' data start end) 'number')
+}
+
+to _led_scrollFrame padded position {
+  local 'index' ((position / 6) + 1)
+  local 'offset' (position % 6)
+  local 'left' ('[display:mbShapeForLetter]' ('[data:unicodeAt]' index padded))
+  local 'right' ('[display:mbShapeForLetter]' ('[data:unicodeAt]' (index + 1) padded))
+  local 'frame' 0
+  for row 5 {
+    local 'shift' ((row - 1) * 5)
+    local 'a' ((left >> shift) & 31)
+    local 'b' ((right >> shift) & 31)
+    local 'visible' (((a | (b << 6)) >> offset) & 31)
+    frame = (frame | (visible << shift))
+  }
+  return frame
+}
+
+to display2x5Number number {
+  local 'font' ('[data:makeList]' 3247203 2164802 3181635 3214403 2165793 3214371 3247139 2164803 3244131 3214435)
+  local 'temp' ('[data:convertType]' number 'string')
+  if ((size temp) == 1) {
+    temp = ('[data:join]' '0' temp)
+  }
+  led_displayImage (at ((at 1 temp) + 1) font)
+  led_displayImage (at ((at 2 temp) + 1) font) 4 1
+}
+
+to displayCharacter s {
+  s = ('[data:join]' '' s)
+  if ((size s) == 0) {
+    '[display:mbDisplayOff]'
+    return 0
+  }
+  '[display:mbDrawShape]' ('[display:mbShapeForLetter]' (at 1 s)) 1 1
+}
+
+to led_displayImage imageName optionalX optionalY {
+  local 'image' imageName
+  if (isType image 'string') {
+    image = (_led_namedImage imageName)
+  }
+  '[display:mbDrawShape]' image (argOrDefault 2 1) (argOrDefault 3 1)
+}
+
+to led_image twentyFiveBitInt {
+  comment 'An LED image is a 25-bit integer'
+  return twentyFiveBitInt
+}
+
+to scroll_text text optionalDelay {
+  text = ('[data:join]' '' text)
+  local 'delay' 100
+  if ((pushArgCount) > 1) {
+    delay = optionalDelay
+  }
+  _stop_scrolling_text = (booleanConstant false)
+  if ('Pico:ed' == (boardType)) {
+    for position (((size text) * 6) + 18) {
+      if _stop_scrolling_text {return 0}
+      '[display:mbDisplayOff]'
+      '[tft:text]' text (17 - position) 0 (colorSwatch 125 125 125 255) 1 true
+      waitMillis (delay / 2)
+    }
+  } (or ('KidsIOT' == (boardType)) ('CodingBox' == (boardType))) {
+    for position (((size text) * 6) + 21) {
+      if _stop_scrolling_text {return 0}
+      '[tft:deferUpdates]'
+      '[tft:clear]'
+      '[tft:text]' text (128 - (6 * position)) 6 (colorSwatch 255 255 255 255) 6 false
+      '[tft:resumeUpdates]'
+      waitMillis (delay / 8)
+    }
+  } ('Dino' == (boardType)) {
+    local 'frames' (((size text) * 6) + 6)
+    local 'padded' ('[data:join]' ' ' text ' ')
+    for position frames {
+      if _stop_scrolling_text {return 0}
+      if (position >= 3) {'[display:mbDrawShape]' (_led_scrollFrame padded (position - 1)) 1 1}
+      waitMillis delay
+    }
+  } else {
+    for position (((size text) * 6) + 6) {
+      if _stop_scrolling_text {return 0}
+      for i (size text) {
+        '[display:mbDrawShape]' ('[display:mbShapeForLetter]' ('[data:unicodeAt]' i text)) (((i * 6) + 2) - position) 1
+      }
+      waitMillis delay
+    }
+  }
+}
+
+to 'set display color' color {
+  '[display:mbSetColor]' color
+}
+
+to stopScrollingText {
+  _stop_scrolling_text = (booleanConstant true)
+  waitMillis 10
+  '[display:mbDisplayOff]'
+}
+
+
+module TFT Output
+author MicroBlocks
+version 1 20
+choices tft_orientation '0' '90' '180' '270'
+description 'Draw graphics and write text on boards with a TFT display, such as the M5Stack, M5Stick, Citilab ED1 or (discontinued) IoT-Bus.'
+
+  spec ' ' '[tft:clear]' 'clear TFT display'
+  space
+  spec ' ' '[tft:rect]' 'draw rectangle on TFT at x _ y _ width _ height _ color _ : filled _' 'num num num num color bool' 10 10 40 30 nil true
+  spec ' ' '[tft:roundedRect]' 'draw rounded rectangle on TFT at x _ y _ width _ height _ radius _ color _ : filled _' 'num num num num num color bool' 10 10 40 30 8 nil true
+  spec ' ' '[tft:circle]' 'draw circle on TFT at x _ y _ radius _ color _ : filled _' 'num num num color bool' 40 40 30 nil true
+  spec ' ' '[tft:triangle]' 'draw triangle on TFT at x _ y _ , x _ y _ , x _ y _ color _ : filled _' 'num num num num num num color bool' 20 20 30 80 60 5 nil true
+  spec ' ' '[tft:line]' 'draw line on TFT from x _ y _ to x _ y _ color _' 'num num num num color' 12 8 25 15
+  spec ' ' 'tft_drawVector' 'draw vector x _ y _ angle _ length _ color _' 'num num num num color' 40 40 45 40
+  space
+  spec ' ' '[tft:text]' 'write _ on TFT at x _ y _ color _ : scale _ wrap _ : bg color _' 'str num num color num bool color' 'Hello World!' 5 5 nil 2 true
+  spec ' ' 'tft_drawText' 'draw text _ on TFT at x _ y _ color _ : scale _ : bg color _' 'str num num color num color' 'Line 1
+Line 2' 50 20 nil 2
+  space
+  spec ' ' '[tft:setPixel]' 'set TFT pixel x _ y _ to _' 'num num color' 10 10
+  spec ' ' '[tft:pixelRow]' 'draw pixel row _ x _ y _ : bytes per pixel _ : palette _' 'auto num num num str' 'aList' 0 0 4
+  spec ' ' '[tft:drawBitmap]' 'draw bitmap _ palette _ on TFT at x _ y _' 'str str num num' 'aBitmap' 'a list of colors' 10 10
+  space
+  spec 'r' 'tft_colorSwatch' '_' 'color'
+  spec 'r' 'makeColor' 'color r _ g _ b _ (0-255)' 'num num num' 0 100 100
+  spec 'r' 'makeGray' 'gray _ %' 'num' 50
+  space
+  spec ' ' 'tft_drawImage' 'draw image _ on TFT at x _ y _ color _ : #BR# scale _' 'str num num color num' '' 0 0 nil 1
+  spec 'r' 'tft_image' 'image _' 'str' '00000
+01010
+00000
+10001
+01110'
+  space
+  spec 'r' '[tft:getWidth]' 'TFT width'
+  spec 'r' '[tft:getHeight]' 'TFT height'
+  space
+  spec ' ' '[tft:setBacklight]' 'set TFT backlight _ (0-10)' 'num' 10
+  spec ' ' '[tft:invertDisplay]' 'invert TFT display _' 'bool' false
+  spec ' ' 'tft_rotate' 'set TFT display rotation to _ °' 'menu.tft_orientation' 90
+  advanced
+  spec ' ' 'tft_deferOLEDDisplayUpdates' 'defer OLED display updates'
+  spec ' ' 'tft_resumeOLEDDisplayUpdates' 'resume OLED display updates'
+  space
+  spec ' ' '_deferMonochromeDisplayUpdates' '_defer monochrome display updates'
+  spec ' ' '_resumeMonochromeDisplayUpdates' '_resume monochrome display updates'
+
+to _deferMonochromeDisplayUpdates {
+  '[tft:deferUpdates]'
+}
+
+to _resumeMonochromeDisplayUpdates {
+  '[tft:resumeUpdates]'
+}
+
+to makeColor r g b {
+  r = (maximum 0 (minimum r 255))
+  g = (maximum 0 (minimum g 255))
+  b = (maximum 0 (minimum b 255))
+  return ((r << 16) | ((g << 8) | b))
+}
+
+to makeGray percent {
+  gray = ((percent * 255) / 100)
+  gray = (maximum 0 (minimum gray 255))
+  return ((gray << 16) | ((gray << 8) | gray))
+}
+
+to tft_colorSwatch color {
+  return color
+}
+
+to tft_deferOLEDDisplayUpdates {
+  '[tft:deferUpdates]'
+}
+
+to tft_drawImage imageString x y c optionalScale {
+  comment 'Draw an image at the given position. An image is represented by a multi-line string
+of 0 and 1 characters where each line is one row of the image. 1 means that pixel on (lit).'
+  local 'scale' (argOrDefault 5 1)
+  local 'left' x
+  for ch ('[data:convertType]' imageString 'byte array') {
+    if (ch == 10) {
+      y += scale
+      x = left
+    } else {
+      if (ch == 49) {'[tft:rect]' x y scale scale c}
+      x += scale
+    }
+  }
+}
+
+to tft_drawText s x y color optionalScale optionalBGColor {
+  s = ('[data:convertType]' s 'string')
+  local 'scale' (argOrDefault 5 2)
+  local 'bgColor' (argOrDefault 6 '')
+  local 'lines' ('[data:split]' s ('[data:unicodeString]' 10))
+  for line ('[data:split]' s ('[data:unicodeString]' 10)) {
+    if (isType bgColor 'number') {
+      '[tft:text]' line x y color scale false bgColor
+    } else {
+      '[tft:text]' line x y color scale false
+    }
+    y += (8 * scale)
+  }
+}
+
+to tft_drawVector x y angle length color {
+  local 'endX' (x + ((length * ('[misc:sin]' (100 * (angle + 90)))) >> 14))
+  local 'endY' (y + ((length * ('[misc:sin]' (100 * angle))) >> 14))
+  '[tft:line]' x y endX endY color
+}
+
+to tft_image s {
+  return ('[data:convertType]' s 'string')
+}
+
+to tft_resumeOLEDDisplayUpdates {
+  '[tft:resumeUpdates]'
+}
+
+to tft_rotate degrees {
+  '[tft:rotateDisplay]' (degrees / 90)
+}
+
+
+module Tone Output
+author MicroBlocks
+version 1 12
+tags tone sound music audio note speaker
+choices tone_NoteName 'nt;c' 'nt;c#' 'nt;d' 'nt;d#' 'nt;e' 'nt;f' 'nt;f#' 'nt;g' 'nt;g#' 'nt;a' 'nt;a#' 'nt;b'
+description 'Audio tone generation. Make music with MicroBlocks!
+'
+variables _tonePin _toneInitalized _toneLoopOverhead _toneNoteNames _toneArezzoNotes _toneFrequencies
+
+  spec ' ' 'play tone' 'play note _ octave _ for _ ms' 'str.tone_NoteName num num' 'nt;c' 0 500
+  spec ' ' 'playMIDIKey' 'play midi key _ for _ ms' 'num num' 60 500
+  spec ' ' 'play frequency' 'play frequency _ for _ ms' 'num num' 261 500
+  space
+  spec ' ' 'startTone' 'start tone _ Hz' 'num' 440
+  spec ' ' 'tone_startNote' 'start note _ octave _' 'str.tone_NoteName num' 'nt;c' 0
+  spec ' ' 'tone_startMIDIKey' 'start midi key _' 'num' 60
+  spec ' ' 'stopTone' 'stop tone'
+  space
+  spec ' ' 'attach buzzer to pin' 'attach buzzer to pin _' 'auto' ''
+  space
+  spec 'r' '_measureLoopOverhead' '_measureLoopOverhead'
+  spec 'r' '_baseFreqForNote' '_baseFreqForNote _' 'auto' 'c'
+  spec 'r' '_baseFreqForSemitone' '_baseFreqForSemitone _' 'num' 0
+  spec ' ' '_toneLoop' '_toneLoop _ for _ ms' 'num num' 440000 100
+  spec 'r' '_trimmedLowercase' '_trimmedLowercase _' 'str' 'A. b C...'
+  spec ' ' '_tone init note names' '_tone init note names'
+  spec ' ' '_arp play MIDI note' '_arp play MIDI note _ for _ on channel _ volume _' 'auto auto auto auto' 60 500 1 127
+
+to '_arp play MIDI note' note ms c vol {
+  playMIDIKey note ms
+}
+
+to _baseFreqForNote note {
+  comment 'Return the frequency for the given note in the middle-C octave
+scaled by 1000. For example, return 440000 (440Hz) for A.
+Note names may be upper or lower case. Note names
+may be followed by # for a sharp or b for a flat.'
+  local 'normalized note' (_trimmedLowercase note)
+  'normalized note' = (ifExpression ((at 1 (v 'normalized note')) == 'n') (v 'normalized note') ('[data:join]' 'nt;' (v 'normalized note')))
+  '_tone init note names'
+  if (('[data:find]' (v 'normalized note') _toneArezzoNotes) > 0) {
+    return (_baseFreqForSemitone ('[data:find]' (v 'normalized note') _toneArezzoNotes))
+  } else {
+    return (_baseFreqForSemitone ('[data:find]' (v 'normalized note') _toneNoteNames))
+  }
+}
+
+to _baseFreqForSemitone semitone {
+  if (_toneFrequencies == 0) {_toneFrequencies = ('[data:makeList]' 261626 277183 293665 311127 329628 349228 369994 391995 415305 440000 466164 493883 246942 277183 277183 311127 311127 349228 329628 369994 369994 415305 415305 466164 466164 523252)}
+  if (and (1 <= semitone) (semitone <= (size _toneFrequencies))) {
+    return (at semitone _toneFrequencies)
+  } else {
+    comment 'Bad note name; return 10 Hz'
+    return 10000
+  }
+}
+
+to _measureLoopOverhead {
+  comment 'Measure the loop overhead on this device'
+  local 'halfCycle' 100
+  local 'startT' (microsOp)
+  repeat 100 {
+    digitalWriteOp _tonePin false
+    waitMicros halfCycle
+    digitalWriteOp _tonePin false
+    waitMicros halfCycle
+  }
+  local 'usecs' ((microsOp) - startT)
+  return ((usecs - 20000) / 200)
+}
+
+to '_tone init note names' {
+  if (_toneNoteNames == 0) {
+    _toneNoteNames = ('[data:makeList]' 'nt;c' 'nt;c#' 'nt;d' 'nt;d#' 'nt;e' 'nt;f' 'nt;f#' 'nt;g' 'nt;g#' 'nt;a' 'nt;a#' 'nt;b' 'nt;c_' 'nt;db' 'nt;d_' 'nt;eb' 'nt;e_' 'nt;e#' 'nt;f_' 'nt;gb' 'nt;g_' 'nt;ab' 'nt;a_' 'nt;bb' 'nt;b_' 'nt;b#')
+    _toneArezzoNotes = ('[data:makeList]' 'nt;do' 'nt;do#' 'nt;re' 'nt;re#' 'nt;mi' 'nt;fa' 'nt;fa#' 'nt;sol' 'nt;sol#' 'nt;la' 'nt;la#' 'nt;si' 'nt;do_' 'nt;dob' 'nt;re_' 'nt;reb' 'nt;mi_' 'nt;mi#' 'nt;fa_' 'nt;solb' 'nt;sol_' 'nt;lab' 'nt;la_' 'nt;sib' 'nt;si_' 'nt;si#')
+  }
+}
+
+to _toneLoop scaledFreq ms {
+  if (_toneInitalized == 0) {'attach buzzer to pin' ''}
+  if ('[io:hasTone]') {
+    '[io:playTone]' _tonePin (scaledFreq / 1000)
+    waitMillis ms
+    '[io:playTone]' _tonePin 0
+  } else {
+    local 'halfCycle' ((500000000 / scaledFreq) - _toneLoopOverhead)
+    local 'cycles' ((ms * 500) / halfCycle)
+    repeat cycles {
+      digitalWriteOp _tonePin true
+      waitMicros halfCycle
+      digitalWriteOp _tonePin false
+      waitMicros halfCycle
+    }
+  }
+}
+
+to _trimmedLowercase s {
+  comment 'Return a copy of the given string without whitespace
+or periods and all lowercase.'
+  local 'result' (newList (size s))
+  '[data:delete]' 'all' result
+  for i (size s) {
+    local 'ch' ('[data:unicodeAt]' i s)
+    if (and (ch > 32) (ch != 46)) {
+      if (and (65 <= ch) (ch <= 90)) {ch = (ch + 32)}
+      '[data:addLast]' ch result
+    }
+  }
+  return ('[data:unicodeString]' result)
+}
+
+to 'attach buzzer to pin' pinNumber {
+  if ((boardType) == 'Dino') {
+    _tonePin = -1
+    _toneInitalized = (booleanConstant true)
+    return
+  }
+  if (pinNumber == '') {
+    comment 'Pin number not specified; use default pin for this device'
+    if ((boardType) == 'Citilab ED1') {
+      _tonePin = 26
+    } ((boardType) == 'M5Stack-Core') {
+      _tonePin = 25
+    } ((boardType) == 'M5StickC') {
+      _tonePin = 26
+    } ((boardType) == 'Calliope') {
+      digitalWriteOp 23 true
+      digitalWriteOp 24 true
+      _tonePin = 25
+    } ((boardType) == 'D1-Mini') {
+      _tonePin = 12
+    } ((boardType) == 'CodingBox') {
+      _tonePin = 32
+    } else {
+      _tonePin = -1
+    }
+  } else {
+    _tonePin = pinNumber
+  }
+  _toneLoopOverhead = (_measureLoopOverhead)
+  _toneInitalized = (booleanConstant true)
+}
+
+to 'play frequency' freq ms {
+  _toneLoop (freq * 1000) ms
+}
+
+to 'play tone' note octave ms {
+  local 'freq' (_baseFreqForNote note)
+  if (freq <= 10000) {
+    waitMillis ms
+    return 0
+  }
+  if (octave < 0) {
+    repeat (absoluteValue octave) {
+      freq = (freq / 2)
+    }
+  }
+  repeat octave {
+    freq = (freq * 2)
+  }
+  _toneLoop freq ms
+}
+
+to playMIDIKey key ms {
+  local 'freq' (_baseFreqForSemitone ((key % 12) + 1))
+  local 'octave' ((key / 12) - 5)
+  if (octave < 0) {
+    repeat (absoluteValue octave) {
+      freq = (freq / 2)
+    }
+  }
+  repeat octave {
+    freq = (freq * 2)
+  }
+  _toneLoop freq ms
+}
+
+to startTone freq {
+  if (_toneInitalized == 0) {'attach buzzer to pin' ''}
+  if ('[io:hasTone]') {'[io:playTone]' _tonePin freq}
+}
+
+to stopTone {
+  startTone 0
+}
+
+to tone_startMIDIKey key {
+  local 'freq' (_baseFreqForSemitone ((key % 12) + 1))
+  local 'octave' ((key / 12) - 5)
+  if (octave < 0) {
+    repeat (absoluteValue octave) {
+      freq = (freq / 2)
+    }
+  }
+  repeat octave {
+    freq = (freq * 2)
+  }
+  startTone ((freq + 500) / 1000)
+}
+
+to tone_startNote note octave {
+  local 'freq' (_baseFreqForNote note)
+  if (freq <= 10000) {
+    return 0
+  }
+  if (octave < 0) {
+    repeat (absoluteValue octave) {
+      freq = (freq / 2)
+    }
+  }
+  repeat octave {
+    freq = (freq * 2)
+  }
+  startTone ((freq + 500) / 1000)
+}
+
